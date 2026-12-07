@@ -3,39 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#064e3b" />
+  <meta name="theme-color" content="#0f294a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Surgical Mov" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="format-detection" content="telephone=no" />
-  <title>Surgical Movilizaciones - Registro en 4 Pasos</title>
-
-  <!-- Ícono SVG embebido para Pantalla de Inicio de iPhone (apple-touch-icon) y navegador -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23022c22'/%3E%3Cstop offset='55%25' stop-color='%23064e3b'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='224' y='92' width='64' height='188' rx='18' fill='%2310b981'/%3E%3Crect x='162' y='154' width='188' height='64' rx='18' fill='%2310b981'/%3E%3Cpath d='M124 336h264c16 0 28 12 28 28v24c0 16-12 28-28 28H124c-16 0-28-12-28-28v-24c0-16 12-28 28-28z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Ccircle cx='172' cy='416' r='26' fill='%2334d399'/%3E%3Ccircle cx='340' cy='416' r='26' fill='%2334d399'/%3E%3Cpath d='M168 292h176l26 44H142z' fill='%23d1fae5'/%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23064e3b'/%3E%3Crect x='224' y='110' width='64' height='292' rx='18' fill='%2310b981'/%3E%3Crect x='110' y='224' width='292' height='64' rx='18' fill='%2310b981'/%3E%3C/svg%3E" />
-
+  <meta name="apple-mobile-web-app-title" content="Surgical Azul" />
+  <title>Surgical Logística & Jornada · Ing. Xavier Baque</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            surg: {
-              950: '#022c22',
-              900: '#064e3b',
-              800: '#065f46',
-              700: '#047857',
-              600: '#059669',
-              500: '#10b981',
-              400: '#34d399',
-              100: '#d1fae5',
-              50: '#ecfdf5'
+            az: {
+              950: '#07172c',
+              900: '#0f294a',
+              800: '#163a66',
+              700: '#1d4ed8',
+              600: '#2563eb',
+              500: '#3b82f6',
+              400: '#60a5fa',
+              100: '#dbeafe',
+              50: '#eff6ff'
             }
           },
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['ui-monospace', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           }
         }
       }
@@ -44,47 +37,35 @@
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
-    html, body {
-      overscroll-behavior-y: none;
-      background-color: #ecfdf5;
-      color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-      overflow-x: hidden;
     }
     body {
-      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-    }
-    .ios-safe-top {
-      padding-top: calc(10px + env(safe-area-inset-top, 0px));
-    }
-    .ios-safe-bottom {
-      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      background-color: #eef5ff;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
     input, select, textarea {
       font-size: 16px !important;
-      -webkit-user-select: text;
-      user-select: text;
     }
     .touch-btn {
       min-height: 48px;
-      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.07s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
     }
     .touch-btn:active:not(:disabled) {
       transform: scale(0.97);
     }
-    .chip-selected {
-      background-color: #059669 !important;
-      border-color: #047857 !important;
+    .chip-active {
+      background-color: #2563eb !important;
+      border-color: #1d4ed8 !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 14px -4px rgba(5, 150, 105, 0.45);
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
     }
-    .chip-dark-selected {
-      background-color: #064e3b !important;
-      border-color: #022c22 !important;
+    .chip-navy-active {
+      background-color: #0f294a !important;
+      border-color: #07172c !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 14px -4px rgba(6, 78, 59, 0.45);
+      box-shadow: 0 6px 14px -4px rgba(15, 41, 74, 0.45);
     }
     @keyframes popIn {
       0% { opacity: 0; transform: translateY(8px) scale(0.985); }
@@ -94,606 +75,805 @@
       animation: popIn 0.2s ease-out forwards;
     }
     ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #ecfdf5;
+      background: #dbeafe;
     }
     ::-webkit-scrollbar-thumb {
-      background: #a7f3d0;
+      background: #93c5fd;
       border-radius: 9999px;
     }
   </style>
 </head>
-<body class="bg-gradient-to-b from-surg-50 to-slate-50 text-slate-900 antialiased selection:bg-emerald-200">
+<body class="bg-[#eef5ff] text-slate-900 antialiased selection:bg-blue-200">
 
-  <!-- ENCABEZADO FIJO CON SOPORTE PARA NOTCH DE IPHONE -->
-  <header class="sticky top-0 z-30 ios-safe-top bg-gradient-to-r from-surg-950 via-surg-900 to-surg-800 text-white shadow-lg border-b border-surg-700/70">
-    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 pb-3 space-y-2.5">
-      <!-- Fila 1: Marca, Reloj/Fecha en vivo y Botón Historial / Sync -->
+  <!-- ENCABEZADO SUPERIOR AZUL CON RELOJ, CORTE Y 4 CUADROS DE MÉTRICAS -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-az-950 via-az-900 to-az-800 text-white shadow-lg border-b border-az-700/80 pt-[env(safe-area-inset-top)]">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-3 space-y-2.5">
+      <!-- Fila 1: Título, Día/Fecha/Hora en vivo, Corte activo y Botón Historial / Sheets -->
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="syncLiveDot" class="inline-block w-2.5 h-2.5 rounded-full bg-surg-400 animate-pulse shrink-0" title="Sincronización activa"></span>
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">
-              Surgical Movilizaciones
+              Surgical Logística & Jornada · Ing. Xavier Baque
             </h1>
           </div>
-          <p id="liveDateTimeText" class="text-[11px] sm:text-xs text-surg-100 font-semibold mt-0.5 truncate">
-            Cargando fecha y hora...
+          <p id="liveDateTimeText" class="text-[11px] sm:text-xs text-blue-100 font-semibold mt-0.5 truncate">
+            Cargando día, fecha y hora...
           </p>
-          <p class="text-[11px] text-emerald-200/95 font-mono truncate mt-0.5">
+          <p class="text-[11px] text-sky-200/95 font-mono truncate mt-0.5">
             Corte: <span id="headerCorteRange" class="font-bold text-white">--/--/---- al --/--/----</span>
           </p>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            id="btnQuickSync"
-            aria-label="Sincronizar ahora con Google Sheets"
-            class="touch-btn min-h-[40px] px-2.5 py-1.5 rounded-xl bg-surg-950/80 hover:bg-surg-950 border border-emerald-400/35 text-xs font-extrabold text-emerald-200 flex items-center justify-center"
-          >
-            <svg id="quickSyncIcon" class="w-4 h-4 text-surg-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            id="btnOpenModal"
-            class="touch-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-surg-950/85 hover:bg-surg-950 border border-emerald-400/35 text-xs font-extrabold text-emerald-100 flex items-center gap-1.5 shadow-sm"
-          >
-            <span>Historial</span>
-            <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          id="btnOpenModal"
+          class="touch-btn min-h-[42px] px-3 py-1.5 rounded-xl bg-az-950/85 hover:bg-az-950 border border-sky-400/35 text-xs font-extrabold text-sky-100 flex items-center gap-1.5 shrink-0 shadow-sm"
+        >
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Historial / Sheets</span>
+          <span id="pendingBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-amber-400 text-slate-950 font-extrabold">
+            0
+          </span>
+        </button>
       </div>
 
-      <!-- Fila 2: Tarjetas KPI en vivo -->
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-surg-950/75 border border-emerald-500/25 rounded-xl px-3 py-1.5 flex items-center justify-between">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300/90 font-bold">Generado en Corte</div>
-            <div id="headerGeneradoTotal" class="text-base sm:text-lg font-extrabold font-mono text-surg-400 leading-tight">$0.00</div>
+      <!-- Fila 2: 4 Cuadros Exactos Solicitados (sin desgloses combinados ni sueldo) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-az-950/80 border border-sky-400/25 rounded-xl px-2.5 py-2">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-sky-300 font-extrabold leading-tight">
+            TOTAL GENERADO EN MOVILIZACIONES
           </div>
-          <span class="text-emerald-300/75 font-mono text-[11px] font-bold">USD</span>
+          <div id="metricMovMoney" class="text-sm sm:text-base font-extrabold font-mono text-sky-300 mt-1">
+            $0.00
+          </div>
         </div>
 
-        <div class="bg-surg-950/75 border border-emerald-500/25 rounded-xl px-3 py-1.5 flex items-center justify-between">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-emerald-300/90 font-bold">Viajes en Corte</div>
-            <div id="headerViajesCount" class="text-base sm:text-lg font-extrabold font-mono text-white leading-tight">0</div>
+        <div class="bg-az-950/80 border border-sky-400/25 rounded-xl px-2.5 py-2">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-sky-300 font-extrabold leading-tight">
+            TOTAL DE MOVILIZACIONES
           </div>
-          <span id="syncStatusMini" class="text-[10px] font-bold text-emerald-200/90 truncate max-w-[76px]">En vivo</span>
+          <div id="metricMovCount" class="text-sm sm:text-base font-extrabold font-mono text-white mt-1">
+            0
+          </div>
+        </div>
+
+        <div class="bg-az-950/80 border border-sky-400/25 rounded-xl px-2.5 py-2">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-sky-300 font-extrabold leading-tight">
+            TOTAL GENERADO DE HORAS EXTRAS
+          </div>
+          <div id="metricHeMoney" class="text-sm sm:text-base font-extrabold font-mono text-sky-300 mt-1">
+            $0.00
+          </div>
+        </div>
+
+        <div class="bg-az-950/80 border border-sky-400/25 rounded-xl px-2.5 py-2">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-wider text-sky-300 font-extrabold leading-tight">
+            TOTAL DE HORAS EXTRAS
+          </div>
+          <div id="metricHeHours" class="text-sm sm:text-base font-extrabold font-mono text-white mt-1">
+            0.00h
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- TOAST DE NOTIFICACIÓN -->
-  <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none ios-safe-bottom">
-    <div id="toastInner" class="pointer-events-auto rounded-2xl px-4 py-3 shadow-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 bg-surg-950 text-white border-emerald-500/40">
+  <!-- TOAST DE AVISO -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none">
+    <div id="toastInner" class="pointer-events-auto rounded-2xl px-4 py-3 shadow-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 bg-az-950 text-white border-sky-400/40">
       <span id="toastMessage">Listo</span>
-      <button type="button" id="btnCloseToast" class="text-emerald-200 hover:text-white font-extrabold px-1.5">✕</button>
+      <button type="button" id="btnCloseToast" class="text-sky-200 hover:text-white font-extrabold px-1.5">✕</button>
     </div>
   </div>
 
-  <!-- CONTENEDOR PRINCIPAL DE LOS 4 PASOS -->
-  <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-3.5 space-y-3.5">
-
-    <!-- BARRA DE PROGRESO DE 4 PASOS -->
-    <nav id="stepperBar" aria-label="Progreso en 4 pasos" class="bg-white border border-emerald-200/80 rounded-2xl p-2 shadow-sm">
-      <div class="grid grid-cols-4 gap-1.5">
-        <button type="button" data-step-jump="1" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
-          1. CX
-        </button>
-        <button type="button" data-step-jump="2" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
-          2. Destino
-        </button>
-        <button type="button" data-step-jump="3" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
-          3. Motivo
-        </button>
-        <button type="button" data-step-jump="4" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
-          4. Horas
-        </button>
-      </div>
-    </nav>
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
 
     <!-- ===================================================================== -->
-    <!-- PASO 1: CX ATENDIDA                                                   -->
+    <!-- PANTALLA INICIAL: 2 OPCIONES PRINCIPALES                              -->
     <!-- ===================================================================== -->
-    <section id="step1Screen" class="step-screen animate-pop bg-white border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-surg-700 bg-surg-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-            Paso 1 de 4
+    <section id="homeScreen" class="view-screen animate-pop space-y-4">
+      <div class="bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="border-b border-blue-100 pb-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+            Inicio Rápido
           </span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">CX Atendida</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+            ¿Qué deseas registrar hoy?
+          </h2>
         </div>
-        <div class="text-right">
-          <div class="text-[11px] text-slate-500 font-semibold">Fecha automática</div>
-          <div id="step1FechaAuto" class="text-xs sm:text-sm font-mono font-extrabold text-surg-800">--/--/----</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button
+            type="button"
+            id="btnGoJornada"
+            class="touch-btn rounded-2xl bg-gradient-to-br from-az-900 to-az-800 hover:from-az-950 hover:to-az-900 text-white p-5 text-left shadow-md shadow-blue-900/20 border border-blue-700/50 flex flex-col justify-between gap-3"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-400/20 text-sky-200 text-[11px] font-extrabold uppercase tracking-wider">
+                HORAS EXTRAS
+              </span>
+              <span class="text-sky-300 text-lg font-extrabold">→</span>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-extrabold tracking-tight">REGISTRAR JORNADA</div>
+              <p class="text-xs text-blue-100/90 mt-1">
+                Asistencia diaria (09:00–18:00), motivos temprano/tarde, feriados y horas extras.
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            id="btnGoMovilizacion"
+            class="touch-btn rounded-2xl bg-gradient-to-br from-az-600 to-az-700 hover:from-az-700 hover:to-az-800 text-white p-5 text-left shadow-md shadow-blue-600/25 border border-blue-500/50 flex flex-col justify-between gap-3"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 text-blue-50 text-[11px] font-extrabold uppercase tracking-wider">
+                2. REPORTE RRHH
+              </span>
+              <span class="text-white text-lg font-extrabold">→</span>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-extrabold tracking-tight">REGISTRAR MOVILIZACIÓN</div>
+              <p class="text-xs text-blue-100 mt-1">
+                Flujo en 4 pasos con tarifario Manta/Portoviejo y botones AHORA de salida/llegada.
+              </p>
+            </div>
+          </button>
         </div>
       </div>
+    </section>
 
-      <div class="space-y-3">
-        <label for="cxInput" class="block text-xs sm:text-sm font-bold text-slate-700">
-          Número de CX (o toca N/A si no aplica cirugía)
-        </label>
-        <input
-          type="text"
-          inputmode="numeric"
-          id="cxInput"
-          placeholder="Ej. 1816, 1832, 1837..."
-          autocomplete="off"
-          class="w-full rounded-2xl border-2 border-emerald-200 bg-surg-50/50 px-4 py-3.5 text-lg font-mono font-extrabold text-slate-900 uppercase focus:border-surg-600 focus:bg-white focus:outline-none"
-        />
+    <!-- ===================================================================== -->
+    <!-- MÓDULO REGISTRAR JORNADA (PESTAÑA HORAS EXTRAS)                      -->
+    <!-- ===================================================================== -->
+    <section id="jornadaScreen" class="view-screen hidden animate-pop space-y-4">
+      <div class="bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-blue-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              Pestaña: HORAS EXTRAS
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">REGISTRAR JORNADA</h2>
+          </div>
+          <button
+            type="button"
+            id="btnBackFromJornada"
+            class="touch-btn min-h-[40px] px-3.5 py-1.5 rounded-xl border border-blue-200 bg-az-50 hover:bg-blue-100 text-az-900 text-xs font-extrabold"
+          >
+            ← Inicio
+          </button>
+        </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <!-- Fecha automática + Condición automática/forzada -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-az-50 border border-blue-200/80 p-3.5">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Fecha Automática</div>
+            <div id="jornadaFechaAuto" class="text-base font-mono font-extrabold text-az-950 mt-0.5">--/--/----</div>
+            <div id="jornadaDiaAuto" class="text-xs font-semibold text-az-700 mt-0.5">--</div>
+          </div>
+
+          <div class="rounded-2xl bg-az-50 border border-blue-200/80 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Condición del Día</span>
+              <span id="jornadaCondicionBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-az-900 border border-blue-200">
+                DIA LABORAL
+              </span>
+            </div>
+            <label class="flex items-center gap-2.5 cursor-pointer pt-0.5">
+              <input
+                type="checkbox"
+                id="feriadoForzadoCheck"
+                class="w-4 h-4 rounded accent-blue-600 cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm font-extrabold text-slate-800">
+                Feriado forzado (decretado / especial)
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Hora de Ingreso con botón AHORA -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="jornadaIngresoInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Hora de Ingreso
+            </label>
+            <span id="ingresoStatusChip" class="text-[11px] font-bold text-slate-500">Horario base: 09:00</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="time"
+              step="1"
+              id="jornadaIngresoInput"
+              class="flex-1 min-w-0 rounded-2xl border-2 border-blue-200 bg-az-50/50 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
+            />
+            <button
+              type="button"
+              id="btnAhoraIngreso"
+              class="touch-btn px-4 py-3 rounded-2xl bg-az-900 hover:bg-az-950 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            >
+              AHORA
+            </button>
+          </div>
+        </div>
+
+        <!-- Casilla condicional si ingresa antes de las 09:00 -->
+        <div id="motivoTempranoBox" class="hidden rounded-2xl border-2 border-blue-300 bg-az-50 p-3.5 space-y-1.5 animate-pop">
+          <label for="motivoTempranoInput" class="block text-xs font-extrabold uppercase tracking-wider text-az-900">
+            Motivo de Ingreso Temprano (Antes de 09:00)
+          </label>
+          <input
+            type="text"
+            id="motivoTempranoInput"
+            placeholder="Ej. Asistencia temprana en CX, abastecimiento previo..."
+            class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-az-600 focus:outline-none"
+          />
+        </div>
+
+        <!-- Hora de Salida con botón AHORA -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="jornadaSalidaInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Hora de Salida
+            </label>
+            <span id="salidaStatusChip" class="text-[11px] font-bold text-slate-500">Horario base: 18:00</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="time"
+              step="1"
+              id="jornadaSalidaInput"
+              class="flex-1 min-w-0 rounded-2xl border-2 border-blue-200 bg-az-50/50 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
+            />
+            <button
+              type="button"
+              id="btnAhoraSalidaJornada"
+              class="touch-btn px-4 py-3 rounded-2xl bg-az-600 hover:bg-az-700 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            >
+              AHORA
+            </button>
+          </div>
+        </div>
+
+        <!-- Casilla condicional si sale después de las 18:00 -->
+        <div id="motivoTardeBox" class="hidden rounded-2xl border-2 border-blue-300 bg-az-50 p-3.5 space-y-1.5 animate-pop">
+          <label for="motivoTardeInput" class="block text-xs font-extrabold uppercase tracking-wider text-az-900">
+            Motivo de Salida Tarde (Después de 18:00)
+          </label>
+          <input
+            type="text"
+            id="motivoTardeInput"
+            placeholder="Ej. Extensión de cirugía, entrega/retiro en clínica..."
+            class="w-full rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-az-600 focus:outline-none"
+          />
+        </div>
+
+        <!-- Motivo general / adicional -->
+        <div class="space-y-1.5">
+          <label for="jornadaMotivoGeneralInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            Motivo / Detalle de Jornada
+          </label>
+          <input
+            type="text"
+            id="jornadaMotivoGeneralInput"
+            placeholder="Si está dentro de 09:00–18:00 sin extras, se registra como JORNADA LABORAL NORMAL"
+            class="w-full rounded-xl border border-blue-200 bg-az-50/40 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <!-- Resumen práctico de horas extras calculadas en este registro -->
+        <div class="rounded-2xl bg-az-950 text-white p-3.5 border border-sky-400/30 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-extrabold text-sky-300">
+              Cálculo de Esta Jornada
+            </div>
+            <div id="jornadaCalcSummary" class="text-xs sm:text-sm font-mono font-extrabold text-white mt-0.5">
+              0.00h extras · $0.00
+            </div>
+          </div>
+          <span id="jornadaRecargoTag" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-200 text-[11px] font-mono font-extrabold shrink-0">
+            NORMAL
+          </span>
+        </div>
+
+        <!-- Botón Guardar Jornada -->
+        <button
+          type="button"
+          id="btnGuardarJornada"
+          class="touch-btn w-full rounded-2xl bg-az-600 hover:bg-az-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm sm:text-base py-4 px-6 shadow-lg shadow-blue-600/25"
+        >
+          GUARDAR JORNADA
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO REGISTRAR MOVILIZACIÓN EN 4 PASOS (PESTAÑA 2. REPORTE RRHH)    -->
+    <!-- ===================================================================== -->
+    <section id="movilizacionScreen" class="view-screen hidden animate-pop space-y-4">
+      <div class="flex items-center justify-between gap-2 bg-white border border-blue-200/90 rounded-2xl px-4 py-2.5 shadow-sm">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-az-800">
+          Registro de Movilización · 4 Pasos
+        </span>
+        <button
+          type="button"
+          id="btnBackFromMov"
+          class="touch-btn min-h-[38px] px-3 py-1 rounded-xl border border-blue-200 bg-az-50 hover:bg-blue-100 text-az-900 text-xs font-extrabold"
+        >
+          ← Inicio
+        </button>
+      </div>
+
+      <!-- Barra de 4 Pasos -->
+      <nav id="stepperBar" aria-label="Progreso de registro en 4 pasos" class="bg-white border border-blue-200/90 rounded-2xl p-2.5 shadow-sm">
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-step-jump="1" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
+            1. CX
+          </button>
+          <button type="button" data-step-jump="2" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
+            2. Destino
+          </button>
+          <button type="button" data-step-jump="3" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
+            3. Motivo
+          </button>
+          <button type="button" data-step-jump="4" class="step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold transition">
+            4. Horas
+          </button>
+        </div>
+      </nav>
+
+      <!-- PASO 1: CX ATENDIDA -->
+      <section id="step1Screen" class="step-screen animate-pop bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-blue-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              Paso 1 de 4
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">CX Atendida</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-500 font-semibold">Fecha automática</div>
+            <div id="step1FechaAuto" class="text-xs sm:text-sm font-mono font-extrabold text-az-800">--/--/----</div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label for="cxInput" class="block text-xs sm:text-sm font-bold text-slate-700">
+            Ingresa el número o código de CX (o marca Sin CX)
+          </label>
+          <input
+            type="text"
+            id="cxInput"
+            placeholder="Ej. 1816, 1832, 1837..."
+            autocomplete="off"
+            class="w-full rounded-2xl border-2 border-blue-200 bg-az-50/50 px-4 py-3.5 text-lg font-mono font-extrabold text-slate-900 uppercase focus:border-az-600 focus:bg-white focus:outline-none"
+          />
+
           <button
             type="button"
             id="btnSinCx"
-            class="touch-btn rounded-2xl border-2 border-emerald-200 bg-surg-50 hover:bg-emerald-100/70 text-surg-900 font-extrabold text-xs sm:text-sm py-3 px-3 flex items-center justify-center"
+            class="touch-btn w-full rounded-2xl border-2 border-blue-200 bg-az-50 hover:bg-blue-100/70 text-az-950 font-extrabold text-sm py-3 px-4 flex items-center justify-center gap-2"
           >
-            N/A (Sin CX)
+            <span>Sin CX (Marcar como N/A)</span>
+          </button>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button
+            type="button"
+            id="btnNextStep1"
+            class="touch-btn w-full sm:w-auto sm:min-w-[190px] rounded-2xl bg-az-600 hover:bg-az-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-blue-600/20 flex items-center justify-center gap-2"
+          >
+            <span>Siguiente: Destino</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 2: SELECCIONAR DESTINO / CIUDAD -->
+      <section id="step2Screen" class="step-screen hidden animate-pop bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-blue-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              Paso 2 de 4
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Seleccionar Destino / Ciudad</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-500 font-semibold">Tarifa activa</div>
+            <div id="step2TariffPreview" class="text-base font-mono font-extrabold text-az-700">$0.00</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-az-800">Manta</span>
+            <span class="text-[11px] text-slate-500 font-medium">Ciudad: MANTA</span>
+          </div>
+          <div id="mantaChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-az-800">Portoviejo ($24.00)</span>
+            <span class="text-[11px] text-slate-500 font-medium">Ciudad: PORTOVIEJO</span>
+          </div>
+          <div id="portoChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="rounded-2xl border border-blue-200/90 bg-az-50/50 p-3.5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-az-950">
+            Otro Destino / Ciudad (Opcional)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label for="otroDestinoInput" class="block text-[11px] font-bold text-slate-700 mb-1">Nombre del destino</label>
+              <input
+                type="text"
+                id="otroDestinoInput"
+                placeholder="Ej. CLINICA XYZ..."
+                class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:border-az-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="otroCiudadSelect" class="block text-[11px] font-bold text-slate-700 mb-1">Ciudad</label>
+              <select
+                id="otroCiudadSelect"
+                class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-az-600 focus:outline-none"
+              >
+                <option value="MANTA">MANTA</option>
+                <option value="PORTOVIEJO">PORTOVIEJO</option>
+                <option value="GUAYAQUIL">GUAYAQUIL</option>
+                <option value="QUITO">QUITO</option>
+                <option value="OTRA">OTRA</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-600">
+            <span>Destino elegido: <strong id="step2ChosenLabel" class="text-az-950">Ninguno</strong></span>
+            <span>Ciudad: <strong id="step2ChosenCiudad" class="font-mono text-az-800">MANTA</strong></span>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between gap-2.5">
+          <button
+            type="button"
+            id="btnPrevStep2"
+            class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
+          >
+            ← Atrás
           </button>
           <button
             type="button"
-            id="btnTecladoTexto"
-            class="touch-btn rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm py-3 px-3 flex items-center justify-center"
+            id="btnNextStep2"
+            class="touch-btn flex-1 sm:flex-initial sm:min-w-[200px] rounded-2xl bg-az-600 hover:bg-az-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-blue-600/20"
           >
-            Teclado Letras / Núm
+            Siguiente: Motivo →
           </button>
         </div>
-      </div>
+      </section>
 
-      <div class="pt-1 flex justify-end">
-        <button
-          type="button"
-          id="btnNextStep1"
-          class="touch-btn w-full sm:w-auto sm:min-w-[200px] rounded-2xl bg-surg-600 hover:bg-surg-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2"
-        >
-          <span>Siguiente: Destino</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PASO 2: SELECCIONAR DESTINO / CIUDAD                                  -->
-    <!-- ===================================================================== -->
-    <section id="step2Screen" class="step-screen hidden animate-pop bg-white border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex items-center justify-between gap-2 border-b border-emerald-100 pb-3">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-surg-700 bg-surg-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-            Paso 2 de 4
+      <!-- PASO 3: MOVIMIENTO / MOTIVO O EQUIPO -->
+      <section id="step3Screen" class="step-screen hidden animate-pop bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="border-b border-blue-100 pb-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+            Paso 3 de 4
           </span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Destino / Ciudad</h2>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Movimiento y Motivo / Equipo</h2>
         </div>
-        <div class="text-right">
-          <div class="text-[11px] text-slate-500 font-semibold">Tarifa</div>
-          <div id="step2TariffPreview" class="text-base font-mono font-extrabold text-surg-700">$0.00</div>
-        </div>
-      </div>
 
-      <!-- Manta -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-surg-800">Manta</span>
-          <span class="text-[11px] text-slate-500 font-medium">Ciudad: MANTA</span>
-        </div>
-        <div id="mantaChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- Portoviejo -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-surg-800">Portoviejo ($24.00)</span>
-          <span class="text-[11px] text-slate-500 font-medium">Ciudad: PORTOVIEJO</span>
-        </div>
-        <div id="portoChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- Otro Destino -->
-      <div class="rounded-2xl border border-emerald-200/80 bg-surg-50/50 p-3.5 space-y-2.5">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-surg-900">
-          Otro Destino (Opcional)
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div class="sm:col-span-2">
-            <input
-              type="text"
-              id="otroDestinoInput"
-              placeholder="Ej. CLINICA XYZ, BODEGA..."
-              class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:border-surg-600 focus:outline-none"
-            />
+        <div class="space-y-2">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Tipo de Movimiento</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-mov="INTERNA" class="mov-btn touch-btn rounded-xl border border-blue-200 bg-az-50/60 hover:bg-blue-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
+              Interna
+            </button>
+            <button type="button" data-mov="RETIRO" class="mov-btn touch-btn rounded-xl border border-blue-200 bg-az-50/60 hover:bg-blue-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
+              Retiro
+            </button>
+            <button type="button" data-mov="ENVÍO" class="mov-btn touch-btn rounded-xl border border-blue-200 bg-az-50/60 hover:bg-blue-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
+              Envío
+            </button>
           </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Motivo / Equipo (Múltiple)</label>
+            <button type="button" id="btnClearMotivos" class="text-xs font-extrabold text-az-700 hover:text-az-950 px-2 py-0.5">
+              Limpiar selección
+            </button>
+          </div>
+          <div id="motivosChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
+            <label for="rutaSelect" class="block text-xs font-bold text-slate-700 mb-1">Ruta Rápida</label>
             <select
-              id="otroCiudadSelect"
-              aria-label="Ciudad para otro destino"
-              class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-surg-600 focus:outline-none"
+              id="rutaSelect"
+              class="w-full rounded-xl border border-blue-200 bg-az-50/50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
             >
-              <option value="MANTA">MANTA</option>
-              <option value="PORTOVIEJO">PORTOVIEJO</option>
-              <option value="GUAYAQUIL">GUAYAQUIL</option>
-              <option value="QUITO">QUITO</option>
-              <option value="OTRA">OTRA</option>
+              <option value="">Sin ruta adicional</option>
+              <option value="A GYE">A GYE</option>
+              <option value="DE GYE">DE GYE</option>
+              <option value="A QUITO">A QUITO</option>
+              <option value="DE QUITO">DE QUITO</option>
             </select>
           </div>
-        </div>
-        <div class="flex items-center justify-between text-xs text-slate-600">
-          <span>Elegido: <strong id="step2ChosenLabel" class="text-surg-900">Ninguno</strong></span>
-          <span>Ciudad: <strong id="step2ChosenCiudad" class="font-mono text-surg-800">MANTA</strong></span>
-        </div>
-      </div>
 
-      <div class="pt-1 flex items-center justify-between gap-2.5">
-        <button
-          type="button"
-          id="btnPrevStep2"
-          class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
-        >
-          ← Atrás
-        </button>
-        <button
-          type="button"
-          id="btnNextStep2"
-          class="touch-btn flex-1 sm:flex-initial sm:min-w-[200px] rounded-2xl bg-surg-600 hover:bg-surg-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-emerald-600/20"
-        >
-          Siguiente: Motivo →
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PASO 3: MOVIMIENTO Y MOTIVO / EQUIPO                                  -->
-    <!-- ===================================================================== -->
-    <section id="step3Screen" class="step-screen hidden animate-pop bg-white border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="border-b border-emerald-100 pb-3">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-surg-700 bg-surg-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-          Paso 3 de 4
-        </span>
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Movimiento y Motivo / Equipo</h2>
-      </div>
-
-      <!-- Movimiento -->
-      <div class="space-y-2">
-        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Movimiento</label>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-mov="INTERNA" class="mov-btn touch-btn rounded-xl border border-emerald-200 bg-surg-50/60 hover:bg-emerald-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
-            Interna
-          </button>
-          <button type="button" data-mov="RETIRO" class="mov-btn touch-btn rounded-xl border border-emerald-200 bg-surg-50/60 hover:bg-emerald-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
-            Retiro
-          </button>
-          <button type="button" data-mov="ENVÍO" class="mov-btn touch-btn rounded-xl border border-emerald-200 bg-surg-50/60 hover:bg-emerald-100/70 px-3 py-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
-            Envío
-          </button>
-        </div>
-      </div>
-
-      <!-- Motivos / Equipos -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Motivo / Equipo (Múltiple)</label>
-          <button type="button" id="btnClearMotivos" class="text-xs font-extrabold text-surg-700 hover:text-surg-900 px-2 py-0.5">
-            Limpiar
-          </button>
-        </div>
-        <div id="motivosChipsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- Ruta opcional + Nota libre opcional -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="rutaSelect" class="block text-xs font-bold text-slate-700 mb-1">Ruta Opcional</label>
-          <select
-            id="rutaSelect"
-            class="w-full rounded-xl border border-emerald-200 bg-surg-50/50 px-3 py-2.5 text-sm font-bold text-slate-900 focus:border-surg-600 focus:bg-white focus:outline-none"
-          >
-            <option value="">Sin ruta adicional</option>
-            <option value="A GYE">A GYE</option>
-            <option value="DE GYE">DE GYE</option>
-            <option value="A QUITO">A QUITO</option>
-            <option value="DE QUITO">DE QUITO</option>
-          </select>
+          <div>
+            <label for="notaLibreInput" class="block text-xs font-bold text-slate-700 mb-1">Detalle / Novedad Libre</label>
+            <input
+              type="text"
+              id="notaLibreInput"
+              placeholder="Reemplaza o complementa la descripción..."
+              class="w-full rounded-xl border border-blue-200 bg-az-50/50 px-3 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:border-az-600 focus:bg-white focus:outline-none"
+            />
+          </div>
         </div>
 
-        <div>
-          <label for="notaLibreInput" class="block text-xs font-bold text-slate-700 mb-1">Nota Libre (Opcional)</label>
-          <input
-            type="text"
-            id="notaLibreInput"
-            placeholder="Reemplaza texto automático..."
-            class="w-full rounded-xl border border-emerald-200 bg-surg-50/50 px-3 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:border-surg-600 focus:bg-white focus:outline-none"
-          />
+        <div class="rounded-2xl bg-az-950 text-white p-3.5 border border-sky-400/30 space-y-1.5">
+          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-sky-300">
+            <span>Vista Previa · Descripción (2. REPORTE RRHH)</span>
+            <span id="step3TariffLabel" class="font-mono text-sky-200">$0.00</span>
+          </div>
+          <div id="step3DescPreview" class="text-xs sm:text-sm font-mono font-extrabold text-white break-words leading-snug">
+            ENTREGA DE INSTRUMENTAL PARA ESTERILIZACIÓN
+          </div>
         </div>
-      </div>
 
-      <!-- Vista previa descripción exacta RRHH -->
-      <div class="rounded-2xl bg-surg-950 text-white p-3.5 border border-emerald-500/30 space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-surg-400">
-          <span>Descripción automática · 2. REPORTE RRHH</span>
-          <span id="step3TariffLabel" class="font-mono text-emerald-300">$0.00</span>
-        </div>
-        <div id="step3DescPreview" class="text-xs sm:text-sm font-mono font-extrabold text-white break-words leading-snug">
-          ENTREGA DE INSTRUMENTAL PARA ESTERILIZACIÓN
-        </div>
-      </div>
-
-      <div class="pt-1 flex items-center justify-between gap-2.5">
-        <button
-          type="button"
-          id="btnPrevStep3"
-          class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
-        >
-          ← Atrás
-        </button>
-        <button
-          type="button"
-          id="btnNextStep3"
-          class="touch-btn flex-1 sm:flex-initial sm:min-w-[200px] rounded-2xl bg-surg-600 hover:bg-surg-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-emerald-600/20"
-        >
-          Siguiente: Horas →
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PASO 4: FIJAR HORA DE SALIDA Y HORA DE LLEGADA                        -->
-    <!-- ===================================================================== -->
-    <section id="step4Screen" class="step-screen hidden animate-pop bg-white border border-emerald-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-surg-700 bg-surg-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-            Paso 4 de 4
-          </span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Hora de Salida y Llegada</h2>
-        </div>
-        <div class="text-right">
-          <div class="text-[11px] text-slate-500 font-semibold">Fecha inyectada</div>
-          <div id="step4FechaAuto" class="text-xs sm:text-sm font-mono font-extrabold text-surg-800">--/--/----</div>
-        </div>
-      </div>
-
-      <!-- Resumen compacto del registro -->
-      <div class="rounded-2xl bg-surg-50 border border-emerald-200/80 p-3.5 space-y-1.5 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-surg-950">
-          <span id="summaryDestinoCiudad">DESTINO (CIUDAD)</span>
-          <span id="summaryTarifa" class="font-mono text-sm font-extrabold text-surg-700">$0.00</span>
-        </div>
-        <div class="text-slate-600 font-mono">
-          CX: <strong id="summaryCx" class="text-slate-900">N/A</strong> · Mov: <strong id="summaryMov" class="text-slate-900">INTERNA</strong>
-        </div>
-        <div id="summaryDesc" class="font-mono font-bold text-slate-800 pt-1 border-t border-emerald-200/60 break-words">
-          ENTREGA DE INSTRUMENTAL PARA ESTERILIZACIÓN
-        </div>
-      </div>
-
-      <!-- Hora de Salida -->
-      <div class="space-y-1.5">
-        <label for="horaSalidaInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
-          Hora de Salida
-        </label>
-        <div class="flex items-center gap-2">
-          <input
-            type="time"
-            step="1"
-            id="horaSalidaInput"
-            class="flex-1 min-w-0 rounded-2xl border-2 border-emerald-200 bg-surg-50/40 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-surg-600 focus:bg-white focus:outline-none"
-          />
+        <div class="pt-1 flex items-center justify-between gap-2.5">
           <button
             type="button"
-            id="btnAhoraSalida"
-            class="touch-btn px-4 py-3 rounded-2xl bg-surg-900 hover:bg-surg-800 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            id="btnPrevStep3"
+            class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
           >
-            Ahora
+            ← Atrás
+          </button>
+          <button
+            type="button"
+            id="btnNextStep3"
+            class="touch-btn flex-1 sm:flex-initial sm:min-w-[200px] rounded-2xl bg-az-600 hover:bg-az-700 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-md shadow-blue-600/20"
+          >
+            Siguiente: Horas →
           </button>
         </div>
-      </div>
+      </section>
 
-      <!-- Hora de Llegada (OBLIGATORIA PARA HABILITAR GUARDAR) -->
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
-          <label for="horaLlegadaInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
-            Hora de Llegada <span class="text-rose-600">*</span>
+      <!-- PASO 4: FIJAR HORA DE SALIDA Y HORA DE LLEGADA -->
+      <section id="step4Screen" class="step-screen hidden animate-pop bg-white border border-blue-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-blue-100 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-az-700 bg-az-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              Paso 4 de 4
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Hora de Salida y Llegada</h2>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-500 font-semibold">Fecha del viaje</div>
+            <div id="step4FechaAuto" class="text-xs sm:text-sm font-mono font-extrabold text-az-800">--/--/----</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-az-50 border border-blue-200/80 p-3.5 space-y-1.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-az-950">
+            <span id="summaryDestinoCiudad">DESTINO (CIUDAD)</span>
+            <span id="summaryTarifa" class="font-mono text-sm font-extrabold text-az-700">$0.00</span>
+          </div>
+          <div class="text-slate-600 font-mono">
+            CX: <strong id="summaryCx" class="text-slate-900">N/A</strong> · Mov: <strong id="summaryMov" class="text-slate-900">INTERNA</strong>
+          </div>
+          <div id="summaryDesc" class="font-mono font-bold text-slate-800 pt-1 border-t border-blue-200/70 break-words">
+            ENTREGA DE INSTRUMENTAL PARA ESTERILIZACIÓN
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="horaSalidaInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            Hora de Salida
           </label>
-          <span id="llegadaStatusLabel" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
-            Fija llegada para guardar
-          </span>
+          <div class="flex items-center gap-2">
+            <input
+              type="time"
+              step="1"
+              id="horaSalidaInput"
+              class="flex-1 min-w-0 rounded-2xl border-2 border-blue-200 bg-az-50/40 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
+            />
+            <button
+              type="button"
+              id="btnAhoraSalida"
+              class="touch-btn px-4 py-3 rounded-2xl bg-az-900 hover:bg-az-950 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            >
+              AHORA
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <input
-            type="time"
-            step="1"
-            id="horaLlegadaInput"
-            class="flex-1 min-w-0 rounded-2xl border-2 border-amber-300 bg-amber-50/30 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-surg-600 focus:bg-white focus:outline-none"
-          />
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="horaLlegadaInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Hora de Llegada <span class="text-rose-600">*</span>
+            </label>
+            <span id="llegadaStatusLabel" class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+              Fija llegada para guardar
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="time"
+              step="1"
+              id="horaLlegadaInput"
+              class="flex-1 min-w-0 rounded-2xl border-2 border-amber-300 bg-amber-50/30 px-3.5 py-3 text-base font-mono font-extrabold text-slate-900 focus:border-az-600 focus:bg-white focus:outline-none"
+            />
+            <button
+              type="button"
+              id="btnAhoraLlegada"
+              class="touch-btn px-4 py-3 rounded-2xl bg-az-600 hover:bg-az-700 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            >
+              AHORA
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           <button
             type="button"
-            id="btnAhoraLlegada"
-            class="touch-btn px-4 py-3 rounded-2xl bg-surg-600 hover:bg-surg-700 text-white text-xs sm:text-sm font-extrabold shrink-0 shadow-sm"
+            id="btnPrevStep4"
+            class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
           >
-            Ahora
+            ← Atrás
+          </button>
+
+          <button
+            type="button"
+            id="btnGuardarMovilizacion"
+            disabled
+            class="touch-btn flex-1 rounded-2xl bg-az-600 hover:bg-az-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none text-white font-extrabold text-sm sm:text-base py-4 px-6 shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>GUARDAR MOVILIZACIÓN</span>
           </button>
         </div>
-      </div>
+      </section>
 
-      <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <button
-          type="button"
-          id="btnPrevStep4"
-          class="touch-btn rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm py-3.5 px-5"
-        >
-          ← Atrás
-        </button>
-
-        <button
-          type="button"
-          id="btnGuardarMovilizacion"
-          disabled
-          class="touch-btn flex-1 rounded-2xl bg-surg-600 hover:bg-surg-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none text-white font-extrabold text-sm sm:text-base py-4 px-6 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <!-- PANTALLA FINAL: CONFIRMACIÓN INMEDIATA -->
+      <section id="doneScreen" class="step-screen hidden animate-pop bg-white border-2 border-az-600 rounded-3xl p-5 sm:p-6 shadow-md text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-az-100 border-2 border-az-600 text-az-700 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
-          <span>GUARDAR MOVILIZACIÓN</span>
+        </div>
+
+        <div class="space-y-1">
+          <span id="doneSyncBadge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-az-100 text-az-950 border border-blue-300">
+            Guardado al instante · Enviando a 2. REPORTE RRHH
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-az-950 pt-1">
+            ¡Movilización Registrada!
+          </h2>
+          <p id="doneSubtitle" class="text-xs sm:text-sm text-slate-600 font-mono">
+            --/--/---- · --:--:-- a --:--:-- · DESTINO
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-az-50 border border-blue-200/80 p-4 text-left space-y-2 text-xs sm:text-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-600 font-semibold">Tarifa de este viaje:</span>
+            <span id="doneTarifa" class="font-mono font-extrabold text-az-800 text-base">$0.00</span>
+          </div>
+          <div class="pt-2 border-t border-blue-200/70">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Descripción RRHH</div>
+            <div id="doneDescripcion" class="font-mono font-bold text-slate-900 text-xs sm:text-sm mt-0.5 break-words"></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btnNuevaMovilizacion"
+          class="touch-btn w-full rounded-2xl bg-az-700 hover:bg-az-800 text-white font-extrabold text-sm sm:text-base py-4 px-6 shadow-lg shadow-blue-800/25 tracking-wide"
+        >
+          INGRESAR NUEVA MOVILIZACION
         </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- PANTALLA FINAL: CONFIRMACIÓN                                          -->
-    <!-- ===================================================================== -->
-    <section id="doneScreen" class="step-screen hidden animate-pop bg-white border-2 border-surg-500 rounded-3xl p-5 sm:p-6 shadow-md text-center space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-full bg-surg-100 border-2 border-surg-500 text-surg-700 flex items-center justify-center">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-
-      <div class="space-y-1">
-        <span id="doneSyncBadge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-surg-100 text-surg-900 border border-surg-300">
-          Inyectado en 2. REPORTE RRHH
-        </span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-surg-950 pt-1">
-          ¡Movilización Guardada!
-        </h2>
-        <p id="doneSubtitle" class="text-xs sm:text-sm text-slate-600 font-mono">
-          --/--/---- · --:-- a --:-- · DESTINO
-        </p>
-      </div>
-
-      <div class="rounded-2xl bg-surg-50 border border-emerald-200/80 p-4 text-left space-y-2 text-xs sm:text-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-slate-600 font-semibold">Tarifa aplicada:</span>
-          <span id="doneTarifa" class="font-mono font-extrabold text-surg-800 text-base">$0.00</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-slate-600 font-semibold">Acumulado del corte:</span>
-          <span id="doneAcumulado" class="font-mono font-extrabold text-surg-950 text-base">$0.00</span>
-        </div>
-        <div class="pt-2 border-t border-emerald-200/70">
-          <div class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Descripción RRHH</div>
-          <div id="doneDescripcion" class="font-mono font-bold text-slate-900 text-xs sm:text-sm mt-0.5 break-words"></div>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        id="btnNuevaMovilizacion"
-        class="touch-btn w-full rounded-2xl bg-surg-700 hover:bg-surg-800 text-white font-extrabold text-sm sm:text-base py-4 px-6 shadow-lg shadow-emerald-800/25 tracking-wide"
-      >
-        INGRESAR NUEVA MOVILIZACION
-      </button>
+      </section>
     </section>
 
   </main>
 
   <!-- ===================================================================== -->
-  <!-- MODAL: HISTORIAL EN VIVO / SINCRONIZACIÓN SHEETS                      -->
+  <!-- MODAL: HISTORIAL / CONEXIÓN SHEETS (MOVILIZACIONES Y JORNADAS)        -->
   <!-- ===================================================================== -->
   <div id="historyModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-emerald-200 flex flex-col overflow-hidden animate-pop ios-safe-bottom">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-blue-200 flex flex-col overflow-hidden animate-pop">
 
-      <!-- Cabecera del Modal -->
-      <div class="bg-surg-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="bg-az-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
         <div>
-          <h3 class="text-sm sm:text-base font-extrabold">Historial en Vivo · 2. REPORTE RRHH</h3>
-          <p id="modalLastSyncText" class="text-[11px] text-emerald-200 font-mono truncate max-w-[260px] sm:max-w-md">
-            Sincronización bidireccional activa
+          <h3 class="text-sm sm:text-base font-extrabold">Historial y Conexión Google Sheets</h3>
+          <p class="text-[11px] text-sky-200 font-mono truncate max-w-[260px] sm:max-w-md">
+            Pestañas: 2. REPORTE RRHH · HORAS EXTRAS
           </p>
         </div>
         <button
           type="button"
           id="btnCloseModal"
-          class="touch-btn min-h-[38px] px-3 py-1 rounded-xl bg-surg-800 hover:bg-surg-700 text-xs font-extrabold text-white"
+          class="touch-btn min-h-[38px] px-3 py-1 rounded-xl bg-az-800 hover:bg-az-700 text-xs font-extrabold text-white"
         >
           Cerrar ✕
         </button>
       </div>
 
-      <!-- Cuerpo desplazable del Modal -->
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
-
-        <!-- Panel de Conexión y Sincronización -->
-        <div class="rounded-2xl bg-surg-50 border border-emerald-200 p-3.5 space-y-2.5">
+        <!-- URL Apps Script -->
+        <div class="rounded-2xl bg-az-50 border border-blue-200 p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-surg-900">URL Google Apps Script</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-az-950">URL Google Apps Script</span>
             <button
               type="button"
-              id="btnSyncNowModal"
-              class="px-3 py-1.5 rounded-xl bg-surg-700 hover:bg-surg-800 text-white text-xs font-extrabold"
+              id="btnSyncNow"
+              class="px-3 py-1 rounded-lg bg-az-700 hover:bg-az-800 text-white text-[11px] font-bold"
             >
-              Sincronizar ahora
+              Sincronizar Hoja
             </button>
           </div>
           <input
             type="url"
             id="modalWebhookUrl"
-            class="w-full rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-mono text-slate-800 focus:border-surg-600 focus:outline-none"
+            class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-xs font-mono text-slate-800 focus:border-az-600 focus:outline-none"
           />
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="modalSyncSummary" class="text-[11px] font-semibold text-slate-600">
-              Conectado a 2. REPORTE RRHH
+              0 pendientes de envío
             </span>
             <button
               type="button"
               id="btnRetryPending"
-              class="hidden px-3 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold"
+              class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold"
             >
-              Reenviar pendientes
+              Reintentar pendientes
             </button>
           </div>
         </div>
 
-        <!-- Botón rápido para copiar Code.gs actualizado -->
-        <div class="rounded-2xl border border-slate-200 bg-slate-900 text-slate-100 p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold text-surg-400">Google Apps Script (Code.gs)</div>
-            <div class="text-[11px] text-slate-300 truncate">Lectura y escritura en tiempo real sobre 2. REPORTE RRHH</div>
-          </div>
-          <button
-            type="button"
-            id="btnCopyCodeGs"
-            class="px-3 py-2 rounded-xl bg-surg-600 hover:bg-surg-500 text-white text-xs font-extrabold shrink-0"
-          >
-            Copiar Code.gs
+        <!-- Tabs internas del historial: Movilizaciones / Jornadas -->
+        <div class="grid grid-cols-2 gap-2 bg-az-50 p-1 rounded-xl border border-blue-200">
+          <button type="button" id="tabHistMov" class="py-2 rounded-lg text-xs font-extrabold bg-az-700 text-white">
+            Movilizaciones (<span id="histMovCount">0</span>)
+          </button>
+          <button type="button" id="tabHistJornadas" class="py-2 rounded-lg text-xs font-extrabold text-az-900">
+            Jornadas / HE (<span id="histHeCount">0</span>)
           </button>
         </div>
 
-        <!-- Lista de registros sincronizados -->
-        <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-              Registros en Hoja (<span id="modalHistoryCount">0</span>)
-            </h4>
-            <button
-              type="button"
-              id="btnCopyAllTsv"
-              class="px-3 py-1.5 rounded-xl bg-surg-900 hover:bg-surg-800 text-white text-xs font-bold"
-            >
-              Copiar Todo (Excel/Sheets)
-            </button>
-          </div>
-          <div id="modalHistoryList" class="space-y-2"></div>
-        </div>
+        <div id="modalHistoryList" class="space-y-2"></div>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN Y TARIFARIO OFICIAL
+    // CONSTANTES, TARIFARIO, FERIADOS ECUADOR/MANTA Y CÁLCULO HORAS EXTRAS
     // =========================================================================
     const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxW0U7cZtn-OToDP1sk6hNy3_l3gsToE8lwC-8wN9RqVRNjf-U1fsn-aUX-mKaB0oUHnw/exec';
 
+    // Cálculo interno para horas extras (50% día laboral fuera de 09:00-18:00; 100% fin de semana/feriado)
+    const MONTHLY_BASE_REF = 500.00;
+    const HOURLY_BASE_REF = MONTHLY_BASE_REF / 240;
+
     const STORAGE_KEYS = {
-      RECORDS: 'surgical_ios_records_v2',
-      WEBHOOK: 'surgical_ios_webhook_v2'
+      RECORDS: 'surgical_az_mov_v1',
+      JOURNALS: 'surgical_az_he_v1',
+      WEBHOOK: 'surgical_az_webhook_v1'
     };
 
     const MANTA_DESTINOS = [
@@ -705,17 +885,17 @@
       { id: 'hrz_manta', label: 'HRZ Manta', official: 'HOSPITAL RODRIGUEZ ZAMBRANO', ciudad: 'MANTA', tarifa: 2.21 },
       { id: 'hospicor', label: 'Hospicor', official: 'HOSPICOR', ciudad: 'MANTA', tarifa: 2.21 },
       { id: 'terminal_terrestre', label: 'Terminal Terrestre', official: 'TERMINAL TERRESTRE', ciudad: 'MANTA', tarifa: 2.50 },
-      { id: 'medipasc', label: 'Clínica MediPasc', official: 'CLINICA MEDIPASC', ciudad: 'MANTA', tarifa: 5.00 }
+      { id: 'medipasc', label: 'MediPasc', official: 'MEDIPASC', ciudad: 'MANTA', tarifa: 5.00 }
     ];
 
     const PORTOVIEJO_DESTINOS = [
-      { id: 'san_francisco', label: 'Clínica San Francisco', official: 'CLINICA SAN FRANCISCO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
+      { id: 'san_francisco', label: 'San Francisco', official: 'CLINICA SAN FRANCISCO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
       { id: 'fundacion_la_vida', label: 'Fundación La Vida', official: 'FUNDACION LA VIDA', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
-      { id: 'sta_margarita', label: 'Clínica Sta. Margarita', official: 'CLINICA SANTA MARGARITA', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
-      { id: 'verdi_cevallos', label: 'Hospital Verdi Cevallos', official: 'HOSPITAL REGIONAL VERDI CEVALLOS', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
-      { id: 'terminal_porto', label: 'Terminal Portoviejo', official: 'TERMINAL TERRESTRE PORTOVIEJO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
-      { id: 'iess_porto', label: 'IESS Portoviejo', official: 'IESS PORTOVIEJO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
-      { id: 'clin_especialidades', label: 'Clínica Especialidades', official: 'CLINICA DE ESPECIALIDADES', ciudad: 'PORTOVIEJO', tarifa: 24.00 }
+      { id: 'sta_margarita', label: 'Sta. Margarita', official: 'CLINICA SANTA MARGARITA', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
+      { id: 'verdi_cevallos', label: 'Verdi Cevallos', official: 'HOSPITAL REGIONAL VERDI CEVALLOS', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
+      { id: 'terminal_porto', label: 'Terminal Porto', official: 'TERMINAL TERRESTRE PORTOVIEJO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
+      { id: 'iess_porto', label: 'IESS Porto', official: 'IESS PORTOVIEJO', ciudad: 'PORTOVIEJO', tarifa: 24.00 },
+      { id: 'clin_especialidades', label: 'Clín. Especialidades', official: 'CLINICA DE ESPECIALIDADES', ciudad: 'PORTOVIEJO', tarifa: 24.00 }
     ];
 
     const ALL_DESTINOS = [...MANTA_DESTINOS, ...PORTOVIEJO_DESTINOS];
@@ -728,7 +908,7 @@
       },
       {
         id: 'gaveta_impl',
-        label: 'Gaveta Implantes',
+        label: 'Gaveta Impl.',
         formatItem: () => 'GAVETA DE IMPLANTES'
       },
       {
@@ -768,128 +948,18 @@
       }
     ];
 
-    const APPS_SCRIPT_CODE = `const SHEET_ID = "1U-5PZorYHQTfcPv_EccZzcA0Z2IXK4Sz7Zn8p-wcfmQ";
-const SHEET_NAME = "2. REPORTE RRHH";
-
-function doGet(e) {
-  try {
-    const ss = SpreadsheetApp.openById(SHEET_ID);
-    const sheet = ss.getSheetByName(SHEET_NAME);
-    const tz = ss.getSpreadsheetTimeZone() || "America/Guayaquil";
-    const lastRow = sheet.getLastRow();
-    const registros = [];
-
-    if (lastRow >= 2) {
-      const data = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
-      for (let i = 0; i < data.length; i++) {
-        const row = data[i];
-        const rowNum = i + 2;
-        const tieneAlgo = (row[0] !== "" && row[0] !== null) || (row[4] !== "" && row[4] !== null) || (row[6] !== "" && row[6] !== null);
-        if (!tieneAlgo) continue;
-
-        registros.push({
-          id: "sheet-row-" + rowNum,
-          row: rowNum,
-          fecha: formatFechaCell_(row[0], tz),
-          salida: formatHoraCell_(row[1], tz),
-          llegada: formatHoraCell_(row[2], tz),
-          cx: (row[3] === "" || row[3] === null) ? "N/A" : String(row[3]).trim(),
-          destino: String(row[4] || "").trim(),
-          ciudad: String(row[5] || "").trim(),
-          descripcion: String(row[6] || "").trim(),
-          movimiento: String(row[7] || "").trim(),
-          tarifa: parseTarifaCell_(row[8]),
-          synced: true
-        });
-      }
-    }
-
-    return ContentService.createTextOutput(
-      JSON.stringify({ ok: true, sheet: SHEET_NAME, count: registros.length, updatedAt: new Date().toISOString(), registros: registros })
-    ).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  try {
-    lock.waitLock(8000);
-    const payload = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.openById(SHEET_ID);
-    const sheet = ss.getSheetByName(SHEET_NAME);
-
-    const maxCheckRows = Math.max(sheet.getLastRow(), 2);
-    const colA = sheet.getRange(2, 1, maxCheckRows, 1).getValues();
-    const colE = sheet.getRange(2, 5, maxCheckRows, 1).getValues();
-
-    let targetRow = maxCheckRows + 1;
-    for (let i = 0; i < colA.length; i++) {
-      if ((colA[i][0] === "" || colA[i][0] === null) && (colE[i][0] === "" || colE[i][0] === null)) {
-        targetRow = i + 2;
-        break;
-      }
-    }
-
-    const fechaObj = parseFechaInput_(payload.fecha);
-    const tarifaNum = Number(payload.tarifa) || 0;
-
-    sheet.getRange(targetRow, 1, 1, 9).setValues([[
-      fechaObj,
-      String(payload.salida || "").trim(),
-      String(payload.llegada || "").trim(),
-      String(payload.cx || "N/A").trim() || "N/A",
-      String(payload.destino || "").trim().toUpperCase(),
-      String(payload.ciudad || "").trim().toUpperCase(),
-      String(payload.descripcion || "").trim().toUpperCase(),
-      String(payload.movimiento || "").trim().toUpperCase(),
-      tarifaNum > 0 ? tarifaNum : ""
-    ]]);
-    sheet.getRange(targetRow, 1).setNumberFormat("dd/mm/yyyy");
-    sheet.getRange(targetRow, 2, 1, 2).setNumberFormat("@");
-    if (tarifaNum > 0) sheet.getRange(targetRow, 9).setNumberFormat("$ #,##0.00");
-    SpreadsheetApp.flush();
-
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, row: targetRow })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function formatFechaCell_(val, tz) {
-  if (val instanceof Date && !isNaN(val.getTime())) return Utilities.formatDate(val, tz, "dd/MM/yyyy");
-  const s = String(val || "").trim();
-  const m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
-  return m ? m[3] + "/" + m[2] + "/" + m[1] : s;
-}
-
-function formatHoraCell_(val, tz) {
-  if (val === "" || val === null || val === undefined) return "";
-  if (val instanceof Date && !isNaN(val.getTime())) return Utilities.formatDate(val, tz, "HH:mm");
-  const s = String(val).trim();
-  const m = s.match(/^(\\d{1,2}):(\\d{2})/);
-  return m ? m[1].padStart(2, "0") + ":" + m[2] : s;
-}
-
-function parseTarifaCell_(val) {
-  if (typeof val === "number") return isNaN(val) ? 0 : val;
-  if (!val) return 0;
-  const n = parseFloat(String(val).replace(/[^0-9.,-]/g, "").replace(",", "."));
-  return isNaN(n) ? 0 : n;
-}
-
-function parseFechaInput_(str) {
-  if (!str) return new Date();
-  const s = String(str).trim();
-  const slash = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})$/);
-  if (slash) return new Date(Number(slash[3]), Number(slash[2]) - 1, Number(slash[1]));
-  const dash = s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/);
-  if (dash) return new Date(Number(dash[1]), Number(dash[2]) - 1, Number(dash[3]));
-  return s;
-}`;
+    // Feriados nacionales / locales Ecuador & Manta
+    const HOLIDAYS_MD = {
+      '01-01': 'AÑO NUEVO',
+      '05-01': 'DÍA DEL TRABAJO',
+      '05-24': 'BATALLA DE PICHINCHA',
+      '08-10': 'PRIMER GRITO DE INDEPENDENCIA',
+      '10-09': 'INDEPENDENCIA DE GUAYAQUIL',
+      '11-02': 'DÍA DE LOS DIFUNTOS',
+      '11-03': 'INDEPENDENCIA DE CUENCA',
+      '11-04': 'FERIADO MANTA',
+      '12-25': 'NAVIDAD'
+    };
 
     // =========================================================================
     // UTILIDADES DE FECHA, HORA Y CORTE (16 AL 15)
@@ -903,24 +973,10 @@ function parseFechaInput_(str) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function formatDateDDMMYYYY(iso) {
+    function formatDateDDMMYYYYFromISO(iso) {
       if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '--/--/----';
       const [y, m, d] = iso.split('-');
       return `${d}/${m}/${y}`;
-    }
-
-    function ddmmyyyyToISO(str) {
-      if (!str) return getTodayISO();
-      const s = String(str).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      return getTodayISO();
-    }
-
-    function formatCurrentTimeHM() {
-      const d = getNow();
-      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
     function formatCurrentTimeHMS() {
@@ -975,6 +1031,7 @@ function parseFechaInput_(str) {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
       } catch (e) {
+        console.error('Error leyendo storage:', e);
         return fallback;
       }
     }
@@ -982,15 +1039,85 @@ function parseFechaInput_(str) {
     function writeStorage(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      } catch (e) {
+        console.error('Error escribiendo storage:', e);
+      }
+    }
+
+    function parseTimeToHours(timeStr) {
+      if (!timeStr) return null;
+      const parts = String(timeStr).trim().split(':').map(Number);
+      if (parts.length < 2 || parts.some(isNaN)) return null;
+      const h = parts[0] || 0;
+      const m = parts[1] || 0;
+      const s = parts[2] || 0;
+      return h + (m / 60) + (s / 3600);
+    }
+
+    function detectDayCondition(fechaISO, feriadoForzado) {
+      if (feriadoForzado) {
+        return { label: 'FERIADO FORZADO', isSpecial: true };
+      }
+      const d = parseLocalDateStart(fechaISO);
+      const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (HOLIDAYS_MD[md]) {
+        return { label: `FERIADO (${HOLIDAYS_MD[md]})`, isSpecial: true };
+      }
+      const day = d.getDay();
+      if (day === 0 || day === 6) {
+        return { label: 'FIN DE SEMANA', isSpecial: true };
+      }
+      return { label: 'DIA LABORAL', isSpecial: false };
+    }
+
+    function calculateJornadaExtras(fechaISO, horaIngreso, horaSalida, feriadoForzado) {
+      const cond = detectDayCondition(fechaISO, feriadoForzado);
+      const startH = parseTimeToHours(horaIngreso);
+      const endH = parseTimeToHours(horaSalida);
+
+      const earlyHours = (startH !== null && startH < 9) ? (9 - startH) : 0;
+      const lateHours = (endH !== null && endH > 18) ? (endH - 18) : 0;
+
+      let extraHours = 0;
+      let rateFactor = 1.5;
+      let rateLabel = '50%';
+
+      if (cond.isSpecial) {
+        rateFactor = 2.0;
+        rateLabel = '100%';
+        if (startH !== null && endH !== null) {
+          let diff = endH - startH;
+          if (diff < 0) diff += 24;
+          extraHours = Math.max(0, diff);
+        }
+      } else {
+        extraHours = Math.max(0, earlyHours + lateHours);
+      }
+
+      const extraAmount = Number((extraHours * HOURLY_BASE_REF * rateFactor).toFixed(2));
+      const isNormal = extraHours <= 0.0001;
+
+      return {
+        condLabel: cond.label,
+        isSpecial: cond.isSpecial,
+        earlyHours,
+        lateHours,
+        extraHours: Number(extraHours.toFixed(2)),
+        extraAmount,
+        rateLabel,
+        isNormal
+      };
     }
 
     // =========================================================================
     // ESTADO GLOBAL
     // =========================================================================
     const appState = {
-      currentStep: 1,
-      numericInputMode: true,
+      activeView: 'home', // 'home' | 'jornada' | 'movilizacion'
+      currentStep: 1,     // 1..4 o 'done'
+      historyTab: 'mov',  // 'mov' | 'jornadas'
+
+      // Estado Movilización
       cx: '',
       destinoId: null,
       otroDestino: '',
@@ -1000,18 +1127,26 @@ function parseFechaInput_(str) {
       motivos: ['instrumental'],
       ruta: '',
       notaLibre: '',
-      salida: '',
-      llegada: '',
+      horaSalida: '',
+      horaLlegada: '',
       llegadaFijada: false,
       lastSavedRecord: null,
-      isSyncing: false,
-      lastSyncAt: null,
+
+      // Estado Jornada / Horas Extras
+      jornadaIngreso: '',
+      jornadaSalida: '',
+      feriadoForzado: false,
+      motivoTemprano: '',
+      motivoTarde: '',
+      motivoGeneral: '',
+
       records: readStorage(STORAGE_KEYS.RECORDS, []),
+      journals: readStorage(STORAGE_KEYS.JOURNALS, []),
       webhookUrl: localStorage.getItem(STORAGE_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL
     };
 
     // =========================================================================
-    // LÓGICA DE DESTINO, TARIFA Y DESCRIPCIÓN RRHH
+    // CÁLCULOS DE DESTINO, TARIFA Y DESCRIPCIÓN RRHH
     // =========================================================================
     function getSelectedDestination() {
       const custom = appState.otroDestino.trim();
@@ -1060,7 +1195,7 @@ function parseFechaInput_(str) {
     }
 
     // =========================================================================
-    // TOAST Y ACTUALIZACIÓN DE ENCABEZADO EN TIEMPO REAL
+    // TOAST Y ACTUALIZACIÓN DE ENCABEZADO + 4 CUADROS
     // =========================================================================
     let toastTimer = null;
     function notify(msg, tone = 'info') {
@@ -1071,36 +1206,55 @@ function parseFechaInput_(str) {
       txt.textContent = msg;
       inner.className = 'pointer-events-auto rounded-2xl px-4 py-3 shadow-2xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 ';
       if (tone === 'success') {
-        inner.className += 'bg-surg-950 text-surg-400 border-emerald-400/60';
+        inner.className += 'bg-az-950 text-sky-300 border-sky-400/60';
       } else if (tone === 'warn') {
         inner.className += 'bg-amber-950 text-amber-200 border-amber-400/50';
       } else {
-        inner.className += 'bg-surg-950 text-white border-emerald-500/40';
+        inner.className += 'bg-az-950 text-white border-sky-400/40';
       }
 
       banner.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => banner.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3000);
     }
 
-    function updateHeaderClockAndCycle() {
+    function updateHeaderAndMetrics() {
       const todayIso = getTodayISO();
       const { start, end } = getActiveCycleBounds(getNow());
 
       document.getElementById('liveDateTimeText').textContent = formatHeaderDateTime();
       document.getElementById('headerCorteRange').textContent =
-        `${formatDateDDMMYYYY(toISO(start))} al ${formatDateDDMMYYYY(toISO(end))}`;
+        `${formatDateDDMMYYYYFromISO(toISO(start))} al ${formatDateDDMMYYYYFromISO(toISO(end))}`;
 
-      const fFormatted = formatDateDDMMYYYY(todayIso);
+      const fFormatted = formatDateDDMMYYYYFromISO(todayIso);
       document.getElementById('step1FechaAuto').textContent = fFormatted;
       document.getElementById('step4FechaAuto').textContent = fFormatted;
+      document.getElementById('jornadaFechaAuto').textContent = fFormatted;
 
-      const cycleItems = appState.records.filter(r => isInActiveCycle(r.fechaISO || ddmmyyyyToISO(r.fecha)));
-      const totalMoney = cycleItems.reduce((sum, r) => sum + (Number(r.tarifa) || 0), 0);
-      const pendingCount = appState.records.filter(r => r.syncStatus === 'Pendiente').length;
+      const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const dObj = parseLocalDateStart(todayIso);
+      document.getElementById('jornadaDiaAuto').textContent = dias[dObj.getDay()];
 
-      document.getElementById('headerGeneradoTotal').textContent = formatMoney(totalMoney);
-      document.getElementById('headerViajesCount').textContent = String(cycleItems.length);
+      // Cuadros 1 y 2: Movilizaciones en el corte vigente
+      const cycleMovs = appState.records.filter(r => isInActiveCycle(r.fechaISO));
+      const totalMovMoney = cycleMovs.reduce((sum, r) => sum + (Number(r.tarifa) || 0), 0);
+      const totalMovCount = cycleMovs.length;
+
+      // Cuadros 3 y 4: Horas Extras en el corte vigente
+      const cycleJournals = appState.journals.filter(j => isInActiveCycle(j.fechaISO));
+      const totalHeMoney = cycleJournals.reduce((sum, j) => sum + (Number(j.extraAmount) || 0), 0);
+      const totalHeHours = cycleJournals.reduce((sum, j) => sum + (Number(j.extraHours) || 0), 0);
+
+      document.getElementById('metricMovMoney').textContent = formatMoney(totalMovMoney);
+      document.getElementById('metricMovCount').textContent = String(totalMovCount);
+      document.getElementById('metricHeMoney').textContent = formatMoney(totalHeMoney);
+      document.getElementById('metricHeHours').textContent = `${totalHeHours.toFixed(2)}h`;
+
+      const pendingCount =
+        appState.records.filter(r => r.syncStatus === 'Pendiente').length +
+        appState.journals.filter(j => j.syncStatus === 'Pendiente').length;
 
       const badge = document.getElementById('pendingBadge');
       if (pendingCount > 0) {
@@ -1109,141 +1263,33 @@ function parseFechaInput_(str) {
       } else {
         badge.classList.add('hidden');
       }
-    }
 
-    // =========================================================================
-    // SINCRONIZACIÓN BIDIRECCIONAL EN TIEMPO REAL CON 2. REPORTE RRHH
-    // =========================================================================
-    async function syncFromSheet(silent = true) {
-      const url = (appState.webhookUrl || '').trim();
-      if (!url || appState.isSyncing) return;
-
-      appState.isSyncing = true;
-      const syncIcon = document.getElementById('quickSyncIcon');
-      const statusMini = document.getElementById('syncStatusMini');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
-      if (statusMini) statusMini.textContent = 'Sincronizando...';
-
-      try {
-        const res = await fetch(`${url}?t=${Date.now()}`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        const json = await res.json();
-
-        if (json && json.ok && Array.isArray(json.registros)) {
-          // Mantener temporalmente solo los registros locales pendientes aún no reflejados en la hoja
-          const pendingLocal = appState.records.filter(r => r.syncStatus === 'Pendiente');
-
-          const sheetRecords = json.registros.slice().reverse().map(item => {
-            const fIso = ddmmyyyyToISO(item.fecha);
-            return {
-              id: item.id || `sheet-${item.row}`,
-              row: item.row,
-              fechaISO: fIso,
-              fecha: item.fecha || formatDateDDMMYYYY(fIso),
-              salida: item.salida || '',
-              llegada: item.llegada || '',
-              cx: item.cx || 'N/A',
-              destino: (item.destino || '').toUpperCase(),
-              ciudad: (item.ciudad || '').toUpperCase(),
-              descripcion: (item.descripcion || '').toUpperCase(),
-              movimiento: (item.movimiento || '').toUpperCase(),
-              tarifa: Number(item.tarifa) || 0,
-              syncStatus: 'En Hoja'
-            };
-          });
-
-          // Filtrar pendientes que ya aparecieron en la hoja (por fecha + salida + destino)
-          const unresolvedPending = pendingLocal.filter(p => {
-            return !sheetRecords.some(s =>
-              s.fecha === p.fecha &&
-              s.destino === p.destino &&
-              (s.salida || '').slice(0, 5) === (p.salida || '').slice(0, 5)
-            );
-          });
-
-          appState.records = [...unresolvedPending, ...sheetRecords];
-          appState.lastSyncAt = formatCurrentTimeHMS();
-          writeStorage(STORAGE_KEYS.RECORDS, appState.records);
-          updateHeaderClockAndCycle();
-          renderModalHistory();
-
-          if (statusMini) statusMini.textContent = `Sync ${appState.lastSyncAt.slice(0, 5)}`;
-          if (!silent) notify(`Sincronizado (${sheetRecords.length} en hoja)`, 'success');
-        } else {
-          if (statusMini) statusMini.textContent = 'En línea';
-        }
-      } catch (err) {
-        if (statusMini) statusMini.textContent = 'Modo local';
-        if (!silent) notify('No se pudo leer la hoja ahora', 'warn');
-      } finally {
-        appState.isSyncing = false;
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
+      if (appState.activeView === 'jornada') {
+        updateJornadaUI();
       }
     }
 
-    async function dispatchPostToSheet(record) {
-      const url = (appState.webhookUrl || '').trim();
-      if (!url) return;
+    // =========================================================================
+    // NAVEGACIÓN ENTRE VISTAS (INICIO / JORNADA / MOVILIZACIÓN)
+    // =========================================================================
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      document.querySelectorAll('.view-screen').forEach(el => el.classList.add('hidden'));
 
-      const payload = {
-        fecha: record.fecha,
-        salida: record.salida,
-        llegada: record.llegada,
-        cx: record.cx,
-        destino: record.destino,
-        ciudad: record.ciudad,
-        descripcion: record.descripcion,
-        movimiento: record.movimiento,
-        tarifa: record.tarifa
-      };
-
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        record.syncStatus = 'En Hoja';
-        writeStorage(STORAGE_KEYS.RECORDS, appState.records);
-        updateHeaderClockAndCycle();
-        if (appState.currentStep === 'done') renderDoneScreen();
-        renderModalHistory();
-
-        // Refrescar espejo desde 2. REPORTE RRHH tras asentarse en Google Sheets
-        setTimeout(() => syncFromSheet(true), 1600);
-      } catch (err) {
-        record.syncStatus = 'Pendiente';
-        writeStorage(STORAGE_KEYS.RECORDS, appState.records);
-        updateHeaderClockAndCycle();
-        if (appState.currentStep === 'done') renderDoneScreen();
-        renderModalHistory();
+      if (viewName === 'home') {
+        document.getElementById('homeScreen').classList.remove('hidden');
+      } else if (viewName === 'jornada') {
+        document.getElementById('jornadaScreen').classList.remove('hidden');
+        updateJornadaUI();
+      } else if (viewName === 'movilizacion') {
+        document.getElementById('movilizacionScreen').classList.remove('hidden');
+        goToStep(appState.currentStep);
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function retryPendingRecords() {
-      const pending = appState.records.filter(r => r.syncStatus === 'Pendiente');
-      if (!pending.length) {
-        syncFromSheet(false);
-        return;
-      }
-      notify(`Reenviando ${pending.length} pendiente(s)...`, 'info');
-      pending.forEach(rec => {
-        rec.syncStatus = 'Enviando';
-        dispatchPostToSheet(rec);
-      });
-      writeStorage(STORAGE_KEYS.RECORDS, appState.records);
-      renderModalHistory();
-    }
-
-    // =========================================================================
-    // NAVEGACIÓN ENTRE PASOS (1 A 4 + PANTALLA FINAL)
-    // =========================================================================
     function goToStep(stepTarget) {
       appState.currentStep = stepTarget;
-
       document.querySelectorAll('.step-screen').forEach(el => el.classList.add('hidden'));
       const stepper = document.getElementById('stepperBar');
 
@@ -1261,9 +1307,9 @@ function parseFechaInput_(str) {
       document.querySelectorAll('.step-pill').forEach(pill => {
         const pStep = Number(pill.getAttribute('data-step-jump'));
         if (pStep === stepTarget) {
-          pill.className = 'step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold bg-surg-600 text-white shadow-sm';
+          pill.className = 'step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold bg-az-600 text-white shadow-sm';
         } else if (pStep < stepTarget) {
-          pill.className = 'step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold bg-surg-100 text-surg-900 border border-emerald-200';
+          pill.className = 'step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold bg-az-100 text-az-950 border border-blue-200';
         } else {
           pill.className = 'step-pill rounded-xl py-2 px-1 text-center text-[11px] sm:text-xs font-extrabold bg-slate-100 text-slate-500';
         }
@@ -1281,7 +1327,137 @@ function parseFechaInput_(str) {
     }
 
     // =========================================================================
-    // RENDERIZADO DE PASOS 2, 3, 4 Y CONFIRMACIÓN
+    // MÓDULO JORNADA / HORAS EXTRAS
+    // =========================================================================
+    function updateJornadaUI() {
+      const todayIso = getTodayISO();
+      const calc = calculateJornadaExtras(
+        todayIso,
+        appState.jornadaIngreso,
+        appState.jornadaSalida,
+        appState.feriadoForzado
+      );
+
+      document.getElementById('jornadaCondicionBadge').textContent = calc.condLabel;
+
+      const showEarly = calc.earlyHours > 0.0001;
+      const showLate = calc.lateHours > 0.0001;
+
+      document.getElementById('motivoTempranoBox').classList.toggle('hidden', !showEarly);
+      document.getElementById('motivoTardeBox').classList.toggle('hidden', !showLate);
+
+      document.getElementById('ingresoStatusChip').textContent =
+        showEarly ? `Ingreso temprano (${calc.earlyHours.toFixed(2)}h antes 09:00)` : 'Horario base: 09:00';
+      document.getElementById('salidaStatusChip').textContent =
+        showLate ? `Salida tarde (${calc.lateHours.toFixed(2)}h después 18:00)` : 'Horario base: 18:00';
+
+      document.getElementById('jornadaCalcSummary').textContent =
+        `${calc.extraHours.toFixed(2)}h extras · ${formatMoney(calc.extraAmount)}`;
+      document.getElementById('jornadaRecargoTag').textContent =
+        calc.isNormal ? 'NORMAL' : `RECARGO ${calc.rateLabel}`;
+
+      const hasIngreso = Boolean(appState.jornadaIngreso && appState.jornadaIngreso.trim());
+      const hasSalida = Boolean(appState.jornadaSalida && appState.jornadaSalida.trim());
+      document.getElementById('btnGuardarJornada').disabled = !(hasIngreso && hasSalida);
+    }
+
+    async function dispatchPostToSheet(payloadObj, onDone) {
+      const url = (appState.webhookUrl || '').trim();
+      if (!url) {
+        if (onDone) onDone('Local');
+        return;
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payloadObj)
+        });
+        if (onDone) onDone('Enviado');
+      } catch (err) {
+        console.warn('Error enviando a Apps Script:', err);
+        if (onDone) onDone('Pendiente');
+      }
+    }
+
+    function handleSaveJornada() {
+      const hasIngreso = Boolean(appState.jornadaIngreso && appState.jornadaIngreso.trim());
+      const hasSalida = Boolean(appState.jornadaSalida && appState.jornadaSalida.trim());
+      if (!hasIngreso || !hasSalida) {
+        notify('Fija tu hora de ingreso y hora de salida', 'warn');
+        return;
+      }
+
+      const todayIso = getTodayISO();
+      const calc = calculateJornadaExtras(
+        todayIso,
+        appState.jornadaIngreso,
+        appState.jornadaSalida,
+        appState.feriadoForzado
+      );
+
+      const motivosPartes = [];
+      if (calc.earlyHours > 0.0001 && appState.motivoTemprano.trim()) {
+        motivosPartes.push(`INGRESO TEMPRANO: ${appState.motivoTemprano.trim()}`);
+      }
+      if (calc.lateHours > 0.0001 && appState.motivoTarde.trim()) {
+        motivosPartes.push(`SALIDA TARDE: ${appState.motivoTarde.trim()}`);
+      }
+      if (appState.motivoGeneral.trim()) {
+        motivosPartes.push(appState.motivoGeneral.trim());
+      }
+
+      const motivoFinal = motivosPartes.length
+        ? motivosPartes.join(' / ')
+        : (calc.isNormal ? 'JORNADA LABORAL NORMAL' : `HORAS EXTRAS (${calc.extraHours.toFixed(2)}H)`);
+
+      const entry = {
+        id: `he_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tipoRegistro: 'JORNADA',
+        targetSheet: 'HORAS EXTRAS',
+        fechaISO: todayIso,
+        fecha: formatDateDDMMYYYYFromISO(todayIso),
+        condicion: calc.condLabel,
+        horaInicio: appState.jornadaIngreso,
+        horaFin: appState.jornadaSalida,
+        motivo: motivoFinal.toUpperCase(),
+        extraHours: calc.extraHours,
+        extraAmount: calc.extraAmount,
+        syncStatus: appState.webhookUrl.trim() ? 'Enviando' : 'Local'
+      };
+
+      appState.journals.unshift(entry);
+      writeStorage(STORAGE_KEYS.JOURNALS, appState.journals);
+      updateHeaderAndMetrics();
+      notify(`Jornada guardada (${entry.extraHours.toFixed(2)}h · ${formatMoney(entry.extraAmount)})`, 'success');
+
+      appState.jornadaIngreso = '';
+      appState.jornadaSalida = '';
+      appState.feriadoForzado = false;
+      appState.motivoTemprano = '';
+      appState.motivoTarde = '';
+      appState.motivoGeneral = '';
+
+      document.getElementById('jornadaIngresoInput').value = '';
+      document.getElementById('jornadaSalidaInput').value = '';
+      document.getElementById('feriadoForzadoCheck').checked = false;
+      document.getElementById('motivoTempranoInput').value = '';
+      document.getElementById('motivoTardeInput').value = '';
+      document.getElementById('jornadaMotivoGeneralInput').value = '';
+      updateJornadaUI();
+
+      dispatchPostToSheet(entry, (status) => {
+        entry.syncStatus = status;
+        writeStorage(STORAGE_KEYS.JOURNALS, appState.journals);
+        updateHeaderAndMetrics();
+        renderModalHistory();
+      });
+    }
+
+    // =========================================================================
+    // MÓDULO MOVILIZACIÓN EN 4 PASOS
     // =========================================================================
     function renderDestinationChips() {
       const mantaGrid = document.getElementById('mantaChipsGrid');
@@ -1296,12 +1472,12 @@ function parseFechaInput_(str) {
             data-dest-id="${d.id}"
             class="dest-chip touch-btn rounded-xl border px-3 py-2.5 text-left flex flex-col justify-between ${
               active
-                ? 'chip-selected'
-                : 'border-emerald-200/80 bg-surg-50/40 hover:bg-emerald-100/60 text-slate-900'
+                ? 'chip-active'
+                : 'border-blue-200/80 bg-az-50/40 hover:bg-blue-100/60 text-slate-900'
             }"
           >
             <span class="text-xs font-extrabold truncate">${d.label}</span>
-            <span class="text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-emerald-100' : 'text-surg-700'}">${formatMoney(d.tarifa)}</span>
+            <span class="text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-blue-100' : 'text-az-700'}">${formatMoney(d.tarifa)}</span>
           </button>
         `;
       }).join('');
@@ -1314,12 +1490,12 @@ function parseFechaInput_(str) {
             data-dest-id="${d.id}"
             class="dest-chip touch-btn rounded-xl border px-3 py-2.5 text-left flex flex-col justify-between ${
               active
-                ? 'chip-selected'
-                : 'border-emerald-200/80 bg-surg-50/40 hover:bg-emerald-100/60 text-slate-900'
+                ? 'chip-active'
+                : 'border-blue-200/80 bg-az-50/40 hover:bg-blue-100/60 text-slate-900'
             }"
           >
             <span class="text-xs font-extrabold truncate">${d.label}</span>
-            <span class="text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-emerald-100' : 'text-surg-800'}">${formatMoney(d.tarifa)}</span>
+            <span class="text-[11px] font-mono font-bold mt-0.5 ${active ? 'text-blue-100' : 'text-az-800'}">${formatMoney(d.tarifa)}</span>
           </button>
         `;
       }).join('');
@@ -1353,7 +1529,7 @@ function parseFechaInput_(str) {
     function updateMovementButtons() {
       document.querySelectorAll('.mov-btn').forEach(btn => {
         const m = btn.getAttribute('data-mov');
-        btn.classList.toggle('chip-dark-selected', appState.movimiento === m);
+        btn.classList.toggle('chip-navy-active', appState.movimiento === m);
       });
     }
 
@@ -1367,17 +1543,17 @@ function parseFechaInput_(str) {
             data-mot-id="${item.id}"
             class="mot-chip touch-btn rounded-xl border px-3 py-2 text-left flex flex-col justify-between ${
               active
-                ? 'chip-selected'
-                : 'border-emerald-200/80 bg-surg-50/40 hover:bg-emerald-100/60 text-slate-900'
+                ? 'chip-active'
+                : 'border-blue-200/80 bg-az-50/40 hover:bg-blue-100/60 text-slate-900'
             }"
           >
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs font-extrabold truncate">${item.label}</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-white/20 text-white' : 'bg-emerald-100 text-surg-800'}">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-white/20 text-white' : 'bg-blue-100 text-az-800'}">
                 ${active ? '✓' : '+'}
               </span>
             </div>
-            <span class="text-[10px] font-mono truncate mt-0.5 ${active ? 'text-emerald-100' : 'text-slate-500'}">
+            <span class="text-[10px] font-mono truncate mt-0.5 ${active ? 'text-blue-100' : 'text-slate-500'}">
               ${item.formatItem(appState.movimiento)}
             </span>
           </button>
@@ -1416,19 +1592,19 @@ function parseFechaInput_(str) {
       const llegadaBadge = document.getElementById('llegadaStatusLabel');
       const llegadaInput = document.getElementById('horaLlegadaInput');
 
-      const hasLlegada = Boolean(appState.llegadaFijada && appState.llegada && appState.llegada.trim());
+      const hasLlegada = Boolean(appState.llegadaFijada && appState.horaLlegada && appState.horaLlegada.trim());
       btnGuardar.disabled = !hasLlegada;
 
       if (hasLlegada) {
-        llegadaBadge.textContent = `Llegada fijada: ${appState.llegada}`;
-        llegadaBadge.className = 'text-[11px] font-bold text-surg-800 bg-surg-100 border border-emerald-300 px-2 py-0.5 rounded-full';
+        llegadaBadge.textContent = `Llegada fijada: ${appState.horaLlegada}`;
+        llegadaBadge.className = 'text-[11px] font-bold text-az-800 bg-az-100 border border-blue-300 px-2 py-0.5 rounded-full';
         llegadaInput.classList.remove('border-amber-300', 'bg-amber-50/30');
-        llegadaInput.classList.add('border-surg-500', 'bg-white');
+        llegadaInput.classList.add('border-az-600', 'bg-white');
       } else {
         llegadaBadge.textContent = 'Fija llegada para guardar';
-        llegadaBadge.className = 'text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full';
+        llegadaBadge.className = 'text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full';
         llegadaInput.classList.add('border-amber-300', 'bg-amber-50/30');
-        llegadaInput.classList.remove('border-surg-500');
+        llegadaInput.classList.remove('border-az-600');
       }
     }
 
@@ -1436,44 +1612,47 @@ function parseFechaInput_(str) {
       const rec = appState.lastSavedRecord;
       if (!rec) return;
 
-      const cycleItems = appState.records.filter(r => isInActiveCycle(r.fechaISO || ddmmyyyyToISO(r.fecha)));
-      const acumulado = cycleItems.reduce((sum, r) => sum + (Number(r.tarifa) || 0), 0);
-
       document.getElementById('doneSubtitle').textContent =
-        `${rec.fecha} · ${rec.salida || '--:--'} a ${rec.llegada} · ${rec.destino} (${rec.ciudad})`;
+        `${rec.fecha} · ${rec.horaSalida || '--:--:--'} a ${rec.horaLlegada} · ${rec.destino} (${rec.ciudad})`;
       document.getElementById('doneTarifa').textContent = formatMoney(rec.tarifa);
-      document.getElementById('doneAcumulado').textContent = formatMoney(acumulado);
       document.getElementById('doneDescripcion').textContent = rec.descripcion;
 
       const badge = document.getElementById('doneSyncBadge');
-      if (rec.syncStatus === 'Pendiente') {
-        badge.textContent = 'Guardado local · Reintentando envío';
+      if (rec.syncStatus === 'Enviado') {
+        badge.textContent = 'Inyectado en 2. REPORTE RRHH';
+        badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-az-100 text-az-950 border border-blue-300';
+      } else if (rec.syncStatus === 'Pendiente') {
+        badge.textContent = 'Guardado al instante · Reintentando envío';
         badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
       } else {
-        badge.textContent = 'Inyectado en 2. REPORTE RRHH';
-        badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-surg-100 text-surg-900 border border-emerald-300';
+        badge.textContent = 'Guardado al instante · Enviando a 2. REPORTE RRHH';
+        badge.className = 'inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-az-100 text-az-950 border border-blue-300';
       }
     }
 
-    function handleImmediateSave() {
+    function handleImmediateSaveMovilizacion() {
       const dest = getSelectedDestination();
       if (!dest) {
-        notify('Elige un destino en el Paso 2', 'warn');
+        notify('Selecciona o escribe un destino en el Paso 2', 'warn');
         goToStep(2);
         return;
       }
-      if (!appState.llegadaFijada || !appState.llegada.trim()) {
-        notify('Fija la Hora de Llegada para guardar', 'warn');
+      if (!appState.llegadaFijada || !appState.horaLlegada.trim()) {
+        notify('Debes fijar la Hora de Llegada para guardar', 'warn');
         return;
       }
 
       const todayIso = getTodayISO();
       const record = {
-        id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        id: `mov_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tipoRegistro: 'MOVILIZACION',
+        targetSheet: '2. REPORTE RRHH',
         fechaISO: todayIso,
-        fecha: formatDateDDMMYYYY(todayIso),
-        salida: appState.salida || '',
-        llegada: appState.llegada,
+        fecha: formatDateDDMMYYYYFromISO(todayIso),
+        salida: appState.horaSalida || '',
+        llegada: appState.horaLlegada,
+        horaSalida: appState.horaSalida || '',
+        horaLlegada: appState.horaLlegada,
         cx: getCxNormalized(),
         destino: dest.official,
         ciudad: appState.ciudad,
@@ -1486,14 +1665,20 @@ function parseFechaInput_(str) {
       appState.records.unshift(record);
       appState.lastSavedRecord = record;
       writeStorage(STORAGE_KEYS.RECORDS, appState.records);
-      updateHeaderClockAndCycle();
+      updateHeaderAndMetrics();
 
       goToStep('done');
-      notify(`Guardado (${formatMoney(record.tarifa)})`, 'success');
+      notify(`Movilización guardada (${formatMoney(record.tarifa)})`, 'success');
 
-      if (appState.webhookUrl.trim()) {
-        dispatchPostToSheet(record);
-      }
+      dispatchPostToSheet(record, (status) => {
+        record.syncStatus = status;
+        writeStorage(STORAGE_KEYS.RECORDS, appState.records);
+        updateHeaderAndMetrics();
+        if (appState.currentStep === 'done' && appState.lastSavedRecord && appState.lastSavedRecord.id === record.id) {
+          renderDoneScreen();
+        }
+        renderModalHistory();
+      });
     }
 
     function resetFlowForNewMovilizacion() {
@@ -1506,8 +1691,8 @@ function parseFechaInput_(str) {
       appState.motivos = ['instrumental'];
       appState.ruta = '';
       appState.notaLibre = '';
-      appState.salida = '';
-      appState.llegada = '';
+      appState.horaSalida = '';
+      appState.horaLlegada = '';
       appState.llegadaFijada = false;
       appState.lastSavedRecord = null;
 
@@ -1523,139 +1708,252 @@ function parseFechaInput_(str) {
     }
 
     // =========================================================================
-    // MODAL DE HISTORIAL Y COPIADO
+    // SINCRONIZACIÓN EN VIVO CON GOOGLE SHEETS (doGet) Y MODAL HISTORIAL
     // =========================================================================
-    function formatRowTsv(r) {
-      return [
-        r.fecha,
-        r.salida || '',
-        r.llegada || '',
-        r.cx || 'N/A',
-        r.destino,
-        r.ciudad,
-        r.descripcion,
-        r.movimiento,
-        Number(r.tarifa || 0).toFixed(2).replace('.', ',')
-      ].join('\t');
+    async function syncFromGoogleSheets(silent = false) {
+      const url = (appState.webhookUrl || '').trim();
+      if (!url) return;
+
+      try {
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.movilizaciones)) {
+          const pendingMovs = appState.records.filter(r => r.syncStatus === 'Pendiente');
+          const remoteMovs = data.movilizaciones.map((m, idx) => {
+            const iso = parseAnyDateToISO(m.fecha) || getTodayISO();
+            const hSal = m.horaSalida || m.salida || '';
+            const hLleg = m.horaLlegada || m.llegada || '';
+            return {
+              id: m.id || `sheet_mov_${m.row || idx}`,
+              targetSheet: '2. REPORTE RRHH',
+              fechaISO: iso,
+              fecha: formatDateDDMMYYYYFromISO(iso),
+              salida: hSal,
+              llegada: hLleg,
+              horaSalida: hSal,
+              horaLlegada: hLleg,
+              cx: m.cx || 'N/A',
+              destino: String(m.destino || '').toUpperCase(),
+              ciudad: String(m.ciudad || 'MANTA').toUpperCase(),
+              descripcion: String(m.descripcion || '').toUpperCase(),
+              movimiento: String(m.movimiento || 'INTERNA').toUpperCase(),
+              tarifa: Number(m.tarifa) || 0,
+              syncStatus: 'Enviado'
+            };
+          }).reverse();
+          appState.records = [...pendingMovs, ...remoteMovs];
+          writeStorage(STORAGE_KEYS.RECORDS, appState.records);
+        }
+
+        if (Array.isArray(data.jornadas)) {
+          const pendingHe = appState.journals.filter(j => j.syncStatus === 'Pendiente');
+          const remoteHe = data.jornadas.map((j, idx) => {
+            const iso = parseAnyDateToISO(j.fecha) || getTodayISO();
+            const fForzado = String(j.condicion || '').toUpperCase().includes('FORZADO');
+            const calc = calculateJornadaExtras(iso, j.horaInicio, j.horaFin, fForzado);
+            return {
+              id: j.id || `sheet_he_${j.row || idx}`,
+              targetSheet: 'HORAS EXTRAS',
+              fechaISO: iso,
+              fecha: formatDateDDMMYYYYFromISO(iso),
+              condicion: j.condicion || calc.condLabel,
+              horaInicio: j.horaInicio || '',
+              horaFin: j.horaFin || '',
+              motivo: j.motivo || '',
+              extraHours: j.extraHours !== undefined ? Number(j.extraHours) : calc.extraHours,
+              extraAmount: j.extraAmount !== undefined ? Number(j.extraAmount) : calc.extraAmount,
+              syncStatus: 'Enviado'
+            };
+          }).reverse();
+          appState.journals = [...pendingHe, ...remoteHe];
+          writeStorage(STORAGE_KEYS.JOURNALS, appState.journals);
+        }
+
+        updateHeaderAndMetrics();
+        renderModalHistory();
+        if (!silent) notify('Sincronizado con Google Sheets', 'success');
+      } catch (e) {
+        if (!silent) console.warn('Sincronización GET omitida:', e);
+      }
     }
 
-    function copyToClipboard(text, msg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        notify(msg || 'Copiado', 'success');
-      } catch (e) {
-        notify('No se pudo copiar', 'warn');
+    function parseAnyDateToISO(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) {
+        return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
       }
+      return '';
+    }
+
+    function retryPendingAll() {
+      const pMov = appState.records.filter(r => r.syncStatus === 'Pendiente');
+      const pHe = appState.journals.filter(j => j.syncStatus === 'Pendiente');
+      const total = pMov.length + pHe.length;
+
+      if (!total) {
+        notify('No hay registros pendientes', 'info');
+        return;
+      }
+
+      notify(`Reenviando ${total} registro(s)...`, 'info');
+      pMov.forEach(rec => {
+        rec.syncStatus = 'Enviando';
+        dispatchPostToSheet(rec, (st) => {
+          rec.syncStatus = st;
+          writeStorage(STORAGE_KEYS.RECORDS, appState.records);
+          updateHeaderAndMetrics();
+          renderModalHistory();
+        });
+      });
+      pHe.forEach(entry => {
+        entry.syncStatus = 'Enviando';
+        dispatchPostToSheet(entry, (st) => {
+          entry.syncStatus = st;
+          writeStorage(STORAGE_KEYS.JOURNALS, appState.journals);
+          updateHeaderAndMetrics();
+          renderModalHistory();
+        });
+      });
     }
 
     function renderModalHistory() {
       document.getElementById('modalWebhookUrl').value = appState.webhookUrl;
-      document.getElementById('modalHistoryCount').textContent = String(appState.records.length);
+      document.getElementById('histMovCount').textContent = String(appState.records.length);
+      document.getElementById('histHeCount').textContent = String(appState.journals.length);
 
-      if (appState.lastSyncAt) {
-        document.getElementById('modalLastSyncText').textContent = `Última sincronización: ${appState.lastSyncAt}`;
-      }
+      const pendingCount =
+        appState.records.filter(r => r.syncStatus === 'Pendiente').length +
+        appState.journals.filter(j => j.syncStatus === 'Pendiente').length;
 
-      const pendingCount = appState.records.filter(r => r.syncStatus === 'Pendiente').length;
-      const retryBtn = document.getElementById('btnRetryPending');
-      if (pendingCount > 0) {
-        document.getElementById('modalSyncSummary').textContent = `${pendingCount} pendiente(s) por subir`;
-        retryBtn.classList.remove('hidden');
+      document.getElementById('modalSyncSummary').textContent =
+        pendingCount > 0 ? `${pendingCount} registro(s) pendiente(s)` : 'Sincronizado / al día';
+
+      const tabMov = document.getElementById('tabHistMov');
+      const tabHe = document.getElementById('tabHistJornadas');
+      if (appState.historyTab === 'mov') {
+        tabMov.className = 'py-2 rounded-lg text-xs font-extrabold bg-az-700 text-white';
+        tabHe.className = 'py-2 rounded-lg text-xs font-extrabold text-az-900';
       } else {
-        document.getElementById('modalSyncSummary').textContent = 'Espejo sincronizado con 2. REPORTE RRHH';
-        retryBtn.classList.add('hidden');
+        tabHe.className = 'py-2 rounded-lg text-xs font-extrabold bg-az-700 text-white';
+        tabMov.className = 'py-2 rounded-lg text-xs font-extrabold text-az-900';
       }
 
       const listEl = document.getElementById('modalHistoryList');
-      if (!appState.records.length) {
-        listEl.innerHTML = `
-          <div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
-            Sin registros en 2. REPORTE RRHH.
-          </div>
-        `;
-        return;
-      }
 
-      listEl.innerHTML = appState.records.map(r => {
-        const isPending = r.syncStatus === 'Pendiente';
-        const statusClass = isPending
-          ? 'bg-amber-100 text-amber-900 border-amber-300'
-          : 'bg-surg-100 text-surg-900 border-emerald-300';
-
-        return `
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5 text-xs">
+      if (appState.historyTab === 'mov') {
+        if (!appState.records.length) {
+          listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">Sin movilizaciones registradas.</div>`;
+          return;
+        }
+        listEl.innerHTML = appState.records.map(r => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1 text-xs">
             <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-mono font-bold text-slate-800">
-                  ${r.fecha} · ${r.salida || '--:--'} a ${r.llegada || '--:--'} · CX: ${r.cx}
-                </div>
-                <div class="font-extrabold text-slate-950 truncate mt-0.5">
-                  ${r.destino} <span class="text-slate-500 font-semibold">(${r.ciudad} · ${r.movimiento})</span>
-                </div>
+              <div>
+                <div class="font-mono font-bold text-slate-700">${r.fecha} · ${r.horaSalida || '--:--:--'} a ${r.horaLlegada} · CX: ${r.cx}</div>
+                <div class="font-extrabold text-slate-950 mt-0.5">${r.destino} (${r.ciudad})</div>
               </div>
-              <div class="text-right shrink-0">
-                <div class="font-mono font-extrabold text-surg-700">${formatMoney(r.tarifa)}</div>
-                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusClass}">
-                  ${r.syncStatus || 'En Hoja'}
-                </span>
-              </div>
+              <div class="text-right font-mono font-extrabold text-az-700">${formatMoney(r.tarifa)}</div>
             </div>
             <div class="font-mono text-[11px] bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 break-words">
               ${r.descripcion}
             </div>
-            <div class="flex justify-end gap-1.5 pt-0.5">
-              <button type="button" data-copy-row="${r.id}" class="modal-copy-row px-2.5 py-1 rounded-lg bg-surg-800 hover:bg-surg-900 text-white text-[11px] font-bold">
-                Copiar Fila
-              </button>
+          </div>
+        `).join('');
+      } else {
+        if (!appState.journals.length) {
+          listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">Sin jornadas registradas.</div>`;
+          return;
+        }
+        listEl.innerHTML = appState.journals.map(j => `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono font-bold text-slate-700">${j.fecha} · ${j.horaInicio} a ${j.horaFin}</div>
+                <div class="font-extrabold text-az-950 mt-0.5">${j.condicion || 'DIA LABORAL'}</div>
+              </div>
+              <div class="text-right font-mono font-extrabold text-az-700">
+                ${Number(j.extraHours || 0).toFixed(2)}h · ${formatMoney(j.extraAmount)}
+              </div>
+            </div>
+            <div class="text-[11px] bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 break-words">
+              ${j.motivo || 'JORNADA LABORAL NORMAL'}
             </div>
           </div>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.modal-copy-row').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const rec = appState.records.find(x => x.id === btn.getAttribute('data-copy-row'));
-          if (rec) copyToClipboard(formatRowTsv(rec), 'Fila copiada');
-        });
-      });
+        `).join('');
+      }
     }
 
     // =========================================================================
-    // EVENTOS DE INTERFAZ Y CICLO DE VIDA IPHONE / PWA
+    // BINDING DE EVENTOS
     // =========================================================================
     function bindEvents() {
-      document.querySelectorAll('.step-pill').forEach(pill => {
-        pill.addEventListener('click', () => {
-          goToStep(Number(pill.getAttribute('data-step-jump')));
-        });
+      // Pantalla inicial
+      document.getElementById('btnGoJornada').addEventListener('click', () => switchView('jornada'));
+      document.getElementById('btnGoMovilizacion').addEventListener('click', () => switchView('movilizacion'));
+      document.getElementById('btnBackFromJornada').addEventListener('click', () => switchView('home'));
+      document.getElementById('btnBackFromMov').addEventListener('click', () => switchView('home'));
+
+      // Jornada / Horas Extras
+      document.getElementById('jornadaIngresoInput').addEventListener('change', (e) => {
+        appState.jornadaIngreso = e.target.value;
+        updateJornadaUI();
+      });
+      document.getElementById('btnAhoraIngreso').addEventListener('click', () => {
+        const hms = formatCurrentTimeHMS();
+        appState.jornadaIngreso = hms;
+        document.getElementById('jornadaIngresoInput').value = hms;
+        updateJornadaUI();
+        notify(`Ingreso fijado: ${hms}`, 'info');
       });
 
-      // Paso 1
-      const cxInput = document.getElementById('cxInput');
-      cxInput.addEventListener('input', (e) => {
+      document.getElementById('jornadaSalidaInput').addEventListener('change', (e) => {
+        appState.jornadaSalida = e.target.value;
+        updateJornadaUI();
+      });
+      document.getElementById('btnAhoraSalidaJornada').addEventListener('click', () => {
+        const hms = formatCurrentTimeHMS();
+        appState.jornadaSalida = hms;
+        document.getElementById('jornadaSalidaInput').value = hms;
+        updateJornadaUI();
+        notify(`Salida fijada: ${hms}`, 'info');
+      });
+
+      document.getElementById('feriadoForzadoCheck').addEventListener('change', (e) => {
+        appState.feriadoForzado = e.target.checked;
+        updateJornadaUI();
+      });
+      document.getElementById('motivoTempranoInput').addEventListener('input', (e) => {
+        appState.motivoTemprano = e.target.value;
+      });
+      document.getElementById('motivoTardeInput').addEventListener('input', (e) => {
+        appState.motivoTarde = e.target.value;
+      });
+      document.getElementById('jornadaMotivoGeneralInput').addEventListener('input', (e) => {
+        appState.motivoGeneral = e.target.value;
+      });
+      document.getElementById('btnGuardarJornada').addEventListener('click', handleSaveJornada);
+
+      // Navegación pasos movilización
+      document.querySelectorAll('.step-pill').forEach(pill => {
+        pill.addEventListener('click', () => goToStep(Number(pill.getAttribute('data-step-jump'))));
+      });
+
+      document.getElementById('cxInput').addEventListener('input', (e) => {
         appState.cx = e.target.value;
       });
       document.getElementById('btnSinCx').addEventListener('click', () => {
         appState.cx = 'N/A';
-        cxInput.value = 'N/A';
+        document.getElementById('cxInput').value = 'N/A';
         notify('CX marcada como N/A', 'info');
-      });
-      document.getElementById('btnTecladoTexto').addEventListener('click', () => {
-        appState.numericInputMode = !appState.numericInputMode;
-        cxInput.setAttribute('inputmode', appState.numericInputMode ? 'numeric' : 'text');
-        cxInput.focus();
       });
       document.getElementById('btnNextStep1').addEventListener('click', () => goToStep(2));
 
-      // Paso 2
       document.getElementById('otroDestinoInput').addEventListener('input', (e) => {
         appState.otroDestino = e.target.value;
         if (appState.otroDestino.trim()) {
@@ -1674,13 +1972,12 @@ function parseFechaInput_(str) {
       document.getElementById('btnPrevStep2').addEventListener('click', () => goToStep(1));
       document.getElementById('btnNextStep2').addEventListener('click', () => {
         if (!getSelectedDestination()) {
-          notify('Selecciona un destino primero', 'warn');
+          notify('Elige un destino o escribe uno en Otro Destino', 'warn');
           return;
         }
         goToStep(3);
       });
 
-      // Paso 3
       document.querySelectorAll('.mov-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           appState.movimiento = btn.getAttribute('data-mov');
@@ -1705,91 +2002,78 @@ function parseFechaInput_(str) {
       document.getElementById('btnPrevStep3').addEventListener('click', () => goToStep(2));
       document.getElementById('btnNextStep3').addEventListener('click', () => goToStep(4));
 
-      // Paso 4
       document.getElementById('horaSalidaInput').addEventListener('change', (e) => {
-        appState.salida = e.target.value;
+        appState.horaSalida = e.target.value;
       });
       document.getElementById('btnAhoraSalida').addEventListener('click', () => {
-        const nowHm = formatCurrentTimeHM();
-        appState.salida = nowHm;
-        document.getElementById('horaSalidaInput').value = nowHm;
-        notify(`Salida fijada: ${nowHm}`, 'info');
+        const nowHms = formatCurrentTimeHMS();
+        appState.horaSalida = nowHms;
+        document.getElementById('horaSalidaInput').value = nowHms;
+        notify(`Hora de salida fijada: ${nowHms}`, 'info');
       });
 
       document.getElementById('horaLlegadaInput').addEventListener('change', (e) => {
-        appState.llegada = e.target.value;
-        appState.llegadaFijada = Boolean(appState.llegada && appState.llegada.trim());
+        appState.horaLlegada = e.target.value;
+        appState.llegadaFijada = Boolean(appState.horaLlegada && appState.horaLlegada.trim());
         updateStep4SummaryAndButton();
       });
       document.getElementById('btnAhoraLlegada').addEventListener('click', () => {
-        const nowHm = formatCurrentTimeHM();
-        appState.llegada = nowHm;
+        const nowHms = formatCurrentTimeHMS();
+        appState.horaLlegada = nowHms;
         appState.llegadaFijada = true;
-        document.getElementById('horaLlegadaInput').value = nowHm;
+        document.getElementById('horaLlegadaInput').value = nowHms;
         updateStep4SummaryAndButton();
-        notify(`Llegada fijada: ${nowHm}`, 'success');
+        notify(`Hora de llegada fijada: ${nowHms}`, 'success');
       });
 
       document.getElementById('btnPrevStep4').addEventListener('click', () => goToStep(3));
-      document.getElementById('btnGuardarMovilizacion').addEventListener('click', handleImmediateSave);
-
-      // Confirmación final
+      document.getElementById('btnGuardarMovilizacion').addEventListener('click', handleImmediateSaveMovilizacion);
       document.getElementById('btnNuevaMovilizacion').addEventListener('click', resetFlowForNewMovilizacion);
 
-      // Sincronización y Modal
-      document.getElementById('btnQuickSync').addEventListener('click', () => syncFromSheet(false));
+      // Modal Historial / Sheets
       document.getElementById('btnOpenModal').addEventListener('click', () => {
         renderModalHistory();
         document.getElementById('historyModal').classList.remove('hidden');
-        syncFromSheet(true);
       });
       document.getElementById('btnCloseModal').addEventListener('click', () => {
         document.getElementById('historyModal').classList.add('hidden');
       });
-      document.getElementById('btnSyncNowModal').addEventListener('click', () => syncFromSheet(false));
       document.getElementById('modalWebhookUrl').addEventListener('change', (e) => {
         const val = e.target.value.trim() || DEFAULT_WEBHOOK_URL;
         appState.webhookUrl = val;
         localStorage.setItem(STORAGE_KEYS.WEBHOOK, val);
-        syncFromSheet(false);
+        notify('URL de Apps Script actualizada', 'success');
       });
-      document.getElementById('btnRetryPending').addEventListener('click', retryPendingRecords);
-      document.getElementById('btnCopyCodeGs').addEventListener('click', () => {
-        copyToClipboard(APPS_SCRIPT_CODE, 'Code.gs copiado al portapapeles');
+      document.getElementById('btnSyncNow').addEventListener('click', () => syncFromGoogleSheets(false));
+      document.getElementById('btnRetryPending').addEventListener('click', retryPendingAll);
+      document.getElementById('tabHistMov').addEventListener('click', () => {
+        appState.historyTab = 'mov';
+        renderModalHistory();
       });
-      document.getElementById('btnCopyAllTsv').addEventListener('click', () => {
-        if (!appState.records.length) {
-          notify('No hay registros para copiar', 'warn');
-          return;
-        }
-        const tsv = [...appState.records].reverse().map(formatRowTsv).join('\n');
-        copyToClipboard(tsv, `${appState.records.length} fila(s) copiadas`);
+      document.getElementById('tabHistJornadas').addEventListener('click', () => {
+        appState.historyTab = 'jornadas';
+        renderModalHistory();
       });
 
       document.getElementById('btnCloseToast').addEventListener('click', () => {
         document.getElementById('toastBanner').classList.add('hidden');
       });
 
-      // Sincronizar automáticamente cuando la app en iPhone vuelve a primer plano
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          updateHeaderClockAndCycle();
-          syncFromSheet(true);
-        }
+        if (!document.hidden) syncFromGoogleSheets(true);
       });
-      window.addEventListener('focus', () => syncFromSheet(true));
     }
 
+    // =========================================================================
+    // ARRANQUE
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       bindEvents();
-      updateHeaderClockAndCycle();
-      goToStep(1);
-      syncFromSheet(true);
-
-      setInterval(updateHeaderClockAndCycle, 1000);
-      setInterval(() => {
-        if (document.visibilityState === 'visible') syncFromSheet(true);
-      }, 15000);
+      updateHeaderAndMetrics();
+      switchView('home');
+      setInterval(updateHeaderAndMetrics, 1000);
+      syncFromGoogleSheets(true);
+      setInterval(() => syncFromGoogleSheets(true), 20000);
     });
   </script>
 </body>
